@@ -3,411 +3,252 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Килим" />
+  <meta name="application-name" content="Килим" />
   <meta name="theme-color" content="#0b0f17" />
   <title>Килим</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230b0f17'/%3E%3Crect x='14' y='14' width='164' height='164' rx='30' fill='none' stroke='%233b82f6' stroke-width='6'/%3E%3Ctext x='96' y='118' font-family='system-ui,sans-serif' font-size='84' font-weight='800' text-anchor='middle' fill='%2338bdf8'%3E%D0%9A%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230b0f17'/%3E%3Crect x='14' y='14' width='164' height='164' rx='30' fill='none' stroke='%233b82f6' stroke-width='6'/%3E%3Ctext x='96' y='118' font-family='system-ui,sans-serif' font-size='84' font-weight='800' text-anchor='middle' fill='%2338bdf8'%3E%D0%9A%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" id="kylymManifest" />
   <style>
     *, *::before, *::after { box-sizing: border-box; }
 
     :root, body[data-theme="slate"] {
-      --bg-page: #0b0f17;
-      --bg-surface: #121824;
-      --bg-elev: #182131;
-      --bg-field: #0d121b;
-      --border: #2a364b;
-      --border-strong: #3d4f6e;
-      --text: #e6edf7;
-      --text-dim: #8c9bb3;
-      --accent: #3b82f6;
-      --accent-soft: rgba(59, 130, 246, 0.14);
-      --ok: #4ade80;
-      --warn: #facc15;
-      --high: #f87171;
-      --ring: rgba(59, 130, 246, 0.28);
+      --bg-page: #0b0f17; --bg-surface: #121824; --bg-elev: #182131; --bg-field: #0d121b;
+      --border: #2a364b; --border-strong: #3d4f6e; --text: #e6edf7; --text-dim: #8c9bb3;
+      --accent: #3b82f6; --accent-soft: rgba(59, 130, 246, 0.14);
+      --ok: #4ade80; --warn: #facc15; --high: #f87171;
       --shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
-      --flag-top: #38bdf8;
-      --flag-bot: #facc15;
     }
     body[data-theme="mono"] {
-      --bg-page: #111113;
-      --bg-surface: #19191c;
-      --bg-elev: #222227;
-      --bg-field: #0c0c0e;
-      --border: #2e2e35;
-      --border-strong: #4b4b56;
-      --text: #f2f2f5;
-      --text-dim: #9c9ca6;
-      --accent: #a1a1aa;
-      --accent-soft: rgba(161, 161, 170, 0.16);
-      --ring: rgba(161, 161, 170, 0.24);
+      --bg-page: #111113; --bg-surface: #19191c; --bg-elev: #222227; --bg-field: #0c0c0e;
+      --border: #2e2e35; --border-strong: #4b4b56; --text: #f2f2f5; --text-dim: #9c9ca6;
+      --accent: #a1a1aa; --accent-soft: rgba(161, 161, 170, 0.16);
     }
     body[data-theme="hud"] {
-      --bg-page: #040708;
-      --bg-surface: #091012;
-      --bg-elev: #0e191c;
-      --bg-field: #030506;
-      --border: #17353c;
-      --border-strong: #255863;
-      --text: #d8f8ff;
-      --text-dim: #6ea3b0;
-      --accent: #14b8a6;
-      --accent-soft: rgba(20, 184, 166, 0.18);
-      --ring: rgba(20, 184, 166, 0.28);
+      --bg-page: #040708; --bg-surface: #091012; --bg-elev: #0e191c; --bg-field: #030506;
+      --border: #17353c; --border-strong: #255863; --text: #d8f8ff; --text-dim: #6ea3b0;
+      --accent: #14b8a6; --accent-soft: rgba(20, 184, 166, 0.18);
     }
     body[data-theme="day"] {
-      --bg-page: #e7eae4;
-      --bg-surface: #f4f6f2;
-      --bg-elev: #e9ede6;
-      --bg-field: #dde2da;
-      --border: #c4cbc0;
-      --border-strong: #9aa596;
-      --text: #18201b;
-      --text-dim: #556159;
-      --accent: #2563eb;
-      --accent-soft: rgba(37, 99, 235, 0.12);
-      --ok: #15803d;
-      --warn: #b45309;
-      --high: #b91c1c;
-      --ring: rgba(37, 99, 235, 0.22);
+      --bg-page: #e7eae4; --bg-surface: #f4f6f2; --bg-elev: #e9ede6; --bg-field: #dde2da;
+      --border: #c4cbc0; --border-strong: #9aa596; --text: #18201b; --text-dim: #556159;
+      --accent: #2563eb; --accent-soft: rgba(37, 99, 235, 0.12); --ok: #15803d; --warn: #b45309; --high: #b91c1c;
       --shadow: 0 18px 44px rgba(24, 32, 27, 0.12);
     }
-
     body[data-night="red"] {
-      --bg-page: #070202;
-      --bg-surface: #120505;
-      --bg-elev: #1b0808;
-      --bg-field: #0a0303;
-      --border: #3a1111;
-      --border-strong: #631b1b;
-      --text: #fecaca;
-      --text-dim: #a86262;
-      --accent: #b91c1c;
-      --accent-soft: rgba(185, 28, 28, 0.22);
-      --ok: #fca5a5;
-      --warn: #f87171;
-      --high: #ef4444;
-      --ring: rgba(248, 113, 113, 0.24);
+      --bg-page: #070202; --bg-surface: #120505; --bg-elev: #1b0808; --bg-field: #0a0303;
+      --border: #3a1111; --border-strong: #631b1b; --text: #fecaca; --text-dim: #a86262;
+      --accent: #b91c1c; --accent-soft: rgba(185, 28, 28, 0.22); --ok: #fca5a5; --warn: #f87171; --high: #ef4444;
       --shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
     }
-
     body[data-night="amber"] {
-      --bg-page: #090602;
-      --bg-surface: #140d04;
-      --bg-elev: #1e1306;
-      --bg-field: #0d0803;
-      --border: #42290c;
-      --border-strong: #714512;
-      --text: #fde68a;
-      --text-dim: #b5894c;
-      --accent: #d97706;
-      --accent-soft: rgba(217, 119, 6, 0.22);
-      --ok: #fcd34d;
-      --warn: #fbbf24;
-      --high: #f97316;
-      --ring: rgba(251, 191, 36, 0.24);
+      --bg-page: #090602; --bg-surface: #140d04; --bg-elev: #1e1306; --bg-field: #0d0803;
+      --border: #42290c; --border-strong: #714512; --text: #fde68a; --text-dim: #b5894c;
+      --accent: #d97706; --accent-soft: rgba(217, 119, 6, 0.22); --ok: #fcd34d; --warn: #fbbf24; --high: #f97316;
       --shadow: 0 18px 44px rgba(0, 0, 0, 0.68);
     }
 
-    /* Вкладка Історія — темно-блакитна */
-    #tabHistory {
-      color: #bfdbfe;
-      border-color: #2563eb;
-      background: #172554;
-    }
-    #tabHistory:hover {
-      color: #eff6ff;
-      border-color: #60a5fa;
-      background: #1e3a8a;
-    }
-    #tabHistory.active {
-      background: #1d4ed8;
-      border-color: #93c5fd;
-      color: #fff;
-    }
+    #tabHistory { color: #bfdbfe; border-color: #2563eb; background: #172554; }
+    #tabHistory.active { background: #1d4ed8; border-color: #93c5fd; color: #fff; }
+    #tabNotes, body[data-night="red"] #tabNotes, body[data-night="amber"] #tabNotes { color: #ffedd5; border-color: #ea580c; background: #7c2d12; }
+    #tabNotes.active, body[data-night="red"] #tabNotes.active, body[data-night="amber"] #tabNotes.active { background: #c2410c; border-color: #fdba74; color: #fff; }
+    .panel.is-aux { background: #141c2b; border-color: #2a3952; color: #e6edf7; }
+    .panel.is-notes { background: #22100a; border-color: #9a3412; color: #ffedd5; }
+    .panel.is-notes textarea { background: #140905; border-color: #7c2d12; color: #ffedd5; }
 
-    /* Вкладка Нотатки — темно-помаранчева */
-    #tabNotes,
-    body[data-night="red"] #tabNotes,
-    body[data-night="amber"] #tabNotes {
-      color: #ffedd5;
-      border-color: #ea580c;
-      background: #7c2d12;
-    }
-    #tabNotes:hover,
-    body[data-night="red"] #tabNotes:hover,
-    body[data-night="amber"] #tabNotes:hover {
-      color: #fff7ed;
-      border-color: #fb923c;
-      background: #9a3412;
-    }
-    #tabNotes.active,
-    body[data-night="red"] #tabNotes.active,
-    body[data-night="amber"] #tabNotes.active {
-      background: #c2410c;
-      border-color: #fdba74;
-      color: #fff;
-    }
-
-    body[data-night="red"] #tabHistory {
-      color: #fecaca;
-      border-color: rgba(248, 113, 113, 0.45);
-      background: rgba(127, 29, 29, 0.28);
-    }
-    body[data-night="red"] #tabHistory.active {
-      background: #7f1d1d;
-      border-color: #ef4444;
-      color: #fecaca;
-    }
-
-    body[data-night="amber"] #tabHistory {
-      color: #fde68a;
-      border-color: rgba(251, 191, 36, 0.45);
-      background: rgba(120, 53, 15, 0.34);
-    }
-    body[data-night="amber"] #tabHistory.active {
-      background: #92400e;
-      border-color: #f59e0b;
-      color: #fef3c7;
-    }
-
-    .panel.is-aux {
-      background: #141c2b;
-      border-color: #2a3952;
-      color: #e6edf7;
-    }
-    .panel.is-notes {
-      background: #22100a;
-      border-color: #9a3412;
-      color: #ffedd5;
-    }
-    .panel.is-notes textarea {
-      background: #140905;
-      border-color: #7c2d12;
-      color: #ffedd5;
-    }
-    .panel.is-aux label,
-    .panel.is-aux .result.muted { color: #93a6c2; }
-    .panel.is-notes label,
-    .panel.is-notes .result.muted { color: #fdba74; }
-    .panel.is-aux textarea {
-      background: #0c121d;
-      border-color: #2a3952;
-      color: #e6edf7;
-    }
-    .panel.is-aux .history-item {
-      background: #0c121d;
-      border-color: #2a3952;
-      color: #e6edf7;
-    }
-    .panel.is-aux .history-meta { color: #93c5fd; }
-    body[data-night="red"] .panel.is-aux {
-      background: #1b0808;
-      border-color: #3a1111;
-      color: #fecaca;
-    }
-    body[data-night="red"] .panel.is-aux textarea,
-    body[data-night="red"] .panel.is-aux .history-item {
-      background: #0a0303;
-      border-color: #3a1111;
-      color: #fecaca;
-    }
-    body[data-night="red"] .panel.is-aux .history-meta { color: #fca5a5; }
-    body[data-night="amber"] .panel.is-aux {
-      background: #1e1306;
-      border-color: #42290c;
-      color: #fde68a;
-    }
-    body[data-night="amber"] .panel.is-aux textarea,
-    body[data-night="amber"] .panel.is-aux .history-item {
-      background: #0d0803;
-      border-color: #42290c;
-      color: #fde68a;
-    }
-    body[data-night="amber"] .panel.is-aux .history-meta { color: #fcd34d; }
+    body.ui-locked .shell > :not(.topbar) { opacity: 0.55; pointer-events: none; }
+    body.ui-locked .topbar-actions > :not(#lockBtn) { opacity: 0.45; pointer-events: none; }
 
     html, body { margin: 0; padding: 0; background: var(--bg-page); color: var(--text); }
     body {
       font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       padding: calc(12px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
-      transition: background .2s ease, color .2s ease;
-      -webkit-font-smoothing: antialiased;
-      font-variant-numeric: tabular-nums;
-      overflow-x: hidden;
+      transition: background .2s ease, color .2s ease; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    .shell {
-      max-width: 660px;
-      margin: 0 auto;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      box-shadow: var(--shadow);
+    .pixel-ico {
+      width: 14px; height: 14px; flex: 0 0 14px;
+      display: inline-block; image-rendering: pixelated; vertical-align: middle;
     }
 
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 8px 10px;
-      border-radius: 13px;
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      cursor: pointer;
-      user-select: none;
-    }
-    .topbar.is-home { border-color: var(--border-strong); }
-    .brand-group { display: flex; align-items: center; gap: 10px; min-width: 0; }
-
+    .shell { max-width: 660px; margin: 0 auto; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px; box-shadow: var(--shadow); }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; border-radius: 13px; background: var(--bg-elev); border: 1px solid var(--border); cursor: pointer; user-select: none; }
+    .brand-group { display: flex; align-items: center; gap: 8px; min-width: 0; }
     h1 {
-      margin: 0;
-      font-size: 21px;
-      font-weight: 850;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      line-height: 1;
+      margin: 0; font-size: 21px; font-weight: 850; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1;
       background: linear-gradient(180deg, #38bdf8 0%, #38bdf8 48%, #facc15 52%, #facc15 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
     }
     body[data-night="red"] h1 { background: none; color: #fca5a5; }
     body[data-night="amber"] h1 { background: none; color: #fcd34d; }
-
-    .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; flex-shrink: 0; }
-    .chip-btn {
-      width: auto;
-      padding: 6px 10px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--bg-field);
-      color: var(--text);
-      font-size: 11.5px;
-      font-weight: 650;
+    .ua-clock {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 8px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg-field);
+      color: var(--text); font-size: 12px; font-weight: 750; letter-spacing: 0.03em;
       white-space: nowrap;
-      cursor: pointer;
     }
-    .chip-btn:hover { border-color: var(--border-strong); }
+    .ua-clock-tag { font-size: 10px; font-weight: 800; color: #facc15; }
+    body[data-night="red"] .ua-clock-tag { color: #fca5a5; }
+    body[data-night="amber"] .ua-clock-tag { color: #fcd34d; }
+    .net-pill {
+      display: none; padding: 3px 7px; border-radius: 7px; font-size: 10px; font-weight: 800;
+      border: 1px solid rgba(248,113,113,0.5); background: rgba(239,68,68,0.16); color: #fca5a5;
+    }
+    .net-pill.offline { display: inline-flex; }
+    .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; flex-shrink: 0; }
+    .chip-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: auto; padding: 6px 9px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--bg-field); color: var(--text); font-size: 11px; font-weight: 650;
+      white-space: nowrap; cursor: pointer;
+    }
     .chip-btn.night.active-red { background: #7f1d1d; border-color: #ef4444; color: #fff; }
     .chip-btn.night.active-amber { background: #78350f; border-color: #f59e0b; color: #fef3c7; }
+    .chip-btn.is-locked { background: #7f1d1d; border-color: #f87171; color: #fff; }
 
-    .telemetry-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; min-height: 0; }
+    .split-cards { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
+    .widget-card { padding: 11px 12px; border-radius: 13px; background: var(--bg-elev); border: 1px solid var(--border); }
+    .widget-card.alert-card { border-left: 4px solid var(--high); transition: border-color .2s ease; }
+    .widget-card.alert-card.state-none { border-left-color: var(--ok); }
+    .widget-card.alert-card.state-warn { border-left-color: var(--warn); }
+    .widget-card.alert-card.state-red { border-left-color: var(--high); }
+    .widget-card.weather-card { border-left: 4px solid var(--accent); }
+    .widget-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .widget-card:not(.is-collapsed) .widget-head { margin-bottom: 8px; }
+    .widget-head-actions { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .widget-title { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
+    .widget-body { display: block; }
+    .widget-card.is-collapsed .widget-body { display: none; }
+    .collapse-mini-btn {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px 8px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg-field); color: var(--text-dim); font-size: 10.5px; font-weight: 700;
+      cursor: pointer; white-space: nowrap;
+    }
+    .collapse-mini-btn:hover { color: var(--text); border-color: var(--border-strong); }
+    .mini-summary {
+      display: none; font-size: 11px; font-weight: 650; color: var(--text-dim);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 240px;
+    }
+    .widget-card.is-collapsed .mini-summary { display: inline-block; }
+
+    .alert-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 750; border: 1px solid var(--border); background: var(--bg-field); color: var(--text-dim); }
+    .alert-pill.is-none { color: var(--ok); border-color: rgba(74,222,128,0.45); background: rgba(74,222,128,0.08); }
+    .alert-pill.is-red { color: var(--high); border-color: rgba(248,113,113,0.55); background: rgba(239,68,68,0.16); }
+    .alert-pill.is-warn { color: var(--warn); border-color: rgba(250,204,21,0.5); background: rgba(250,204,21,0.12); }
+    .alert-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+    .alert-row { display: grid; grid-template-columns: 1fr auto auto auto; gap: 6px; align-items: end; }
+    .weather-row { display: grid; grid-template-columns: 1fr 1.2fr; gap: 8px; align-items: end; margin-bottom: 8px; }
+    .widget-card label { font-size: 10.5px; margin-bottom: 3px; }
+    .widget-card select, .widget-card input { margin-bottom: 0; padding: 7px 9px; font-size: 12.5px; border-radius: 9px; }
+    .mini-btn, .mini-link {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      height: 33px; padding: 0 10px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--bg-field); color: var(--text); font-size: 11.5px; font-weight: 700;
+      cursor: pointer; white-space: nowrap; text-decoration: none;
+    }
+    .mini-btn.is-on { color: var(--ok); border-color: rgba(74,222,128,0.45); }
+    .mini-btn.confirm-armed { border-color: #f87171; color: #fecaca; background: #7f1d1d; }
+    .mini-link { color: #93c5fd; }
+    .mini-link.windy-link { color: #f87171; border-color: rgba(248,113,113,0.4); }
+    .alert-meta { margin-top: 6px; font-size: 10.5px; color: var(--text-dim); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; }
+
+    .preset-places { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; align-items: center; }
+    .place-chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-field); color: var(--text); font-size: 10.5px; font-weight: 650; cursor: pointer; }
+    .place-chip.active { border-color: var(--accent); background: var(--accent-soft); }
+    .place-chip .rm-x { color: var(--text-dim); font-size: 10px; padding-left: 2px; }
+
+    .search-wrap { position: relative; }
+    .search-results {
+      display: none; position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 60;
+      background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: 10px;
+      max-height: 240px; overflow-y: auto; box-shadow: 0 14px 32px rgba(0,0,0,0.55);
+    }
+    .search-results.show { display: block; }
+    .search-item { padding: 8px 10px; font-size: 12px; cursor: pointer; border-bottom: 1px solid var(--border); }
+    .search-item:last-child { border-bottom: none; }
+    .search-item:hover { background: var(--accent-soft); }
+    .search-item small { display: block; font-size: 10px; color: var(--text-dim); margin-top: 2px; }
+
+    .weather-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    .w-cell { padding: 6px 8px; border-radius: 8px; background: var(--bg-field); border: 1px solid var(--border); font-size: 10.5px; color: var(--text-dim); line-height: 1.3; }
+    .w-cell b { display: block; font-size: 12.5px; color: var(--text); margin-top: 1px; }
+    .live-foot { margin-top: 7px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; font-size: 10.5px; color: var(--text-dim); }
+    .apply-wind-btn { width: auto; padding: 4px 9px; border-radius: 7px; border: 1px solid var(--border); background: var(--bg-field); color: var(--accent); font-size: 10.5px; font-weight: 700; cursor: pointer; }
+
+    .telemetry-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; min-height: 0; }
     .telemetry-strip:empty { display: none; }
     .flash-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 8px; background: var(--accent-soft); border: 1px solid var(--border); color: var(--text); font-size: 11.5px; font-weight: 600; }
     .flash-pill:empty { display: none; }
     .rate-badge { display: none; padding: 4px 10px; border-radius: 999px; background: var(--bg-field); border: 1px solid var(--border); color: #93c5fd; font-size: 11.5px; font-weight: 700; }
     .rate-badge.show { display: inline-flex; align-items: center; gap: 6px; }
-    body[data-night="red"] .rate-badge { color: #fca5a5; }
-    body[data-night="amber"] .rate-badge { color: #fcd34d; }
 
-    .nav-wrap { margin-top: 12px; display: flex; flex-direction: column; gap: 7px; }
+    .nav-wrap { margin-top: 10px; display: flex; flex-direction: column; gap: 7px; }
     .nav-aux { display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 7px; }
     .nav-main { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; padding: 4px; border-radius: 12px; background: var(--bg-field); border: 1px solid var(--border); }
     .nav-btn { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 6px; border-radius: 9px; border: 1px solid var(--border); background: var(--bg-elev); color: var(--text-dim); font-size: 11.5px; font-weight: 650; cursor: pointer; white-space: nowrap; }
-    .nav-main .nav-btn {
-      flex-direction: column;
-      gap: 3px;
-      min-height: 50px;
-      padding: 6px 4px;
-      border: 1px solid var(--border);
-      background: var(--bg-elev);
-      font-size: 10.5px;
-    }
-    .nav-btn:hover { color: var(--text); border-color: var(--border-strong); }
+    .nav-main .nav-btn { flex-direction: column; gap: 3px; min-height: 50px; padding: 6px 4px; font-size: 10.5px; }
     .nav-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-    body[data-night="red"] .nav-btn.active { background: #7f1d1d; color: #fecaca; border-color: #ef4444; }
-    body[data-night="amber"] .nav-btn.active { background: #92400e; color: #fef3c7; border-color: #f59e0b; }
-
-    /* Червоний колір на саму вкладку Вітер / вага */
-    #tabEnv {
-      color: #f87171;
-      border-color: rgba(248, 113, 113, 0.55);
-      background: rgba(239, 68, 68, 0.1);
-    }
-    #tabEnv:hover {
-      color: #fecaca;
-      border-color: #ef4444;
-      background: rgba(239, 68, 68, 0.2);
-    }
-    #tabEnv.active {
-      background: #dc2626;
-      border-color: #ef4444;
-      color: #fff;
-    }
-
+    #tabEnv { color: #f87171; border-color: rgba(248,113,113,0.55); background: rgba(239,68,68,0.1); }
+    #tabEnv.active { background: #dc2626; border-color: #ef4444; color: #fff; }
     .nav-ico { width: 14px; height: 14px; flex: 0 0 14px; }
     .pixel-clock { width: 15px; height: 15px; flex: 0 0 15px; image-rendering: pixelated; }
 
-    .panel { margin-top: 14px; padding: 14px; border-radius: 14px; background: var(--bg-elev); border: 1px solid var(--border); }
-
+    .panel { margin-top: 12px; padding: 14px; border-radius: 14px; background: var(--bg-elev); border: 1px solid var(--border); }
     label { display: block; font-size: 12px; font-weight: 600; color: var(--text-dim); margin-bottom: 5px; }
-    .field-note { font-size: 10.5px; color: var(--text-dim); margin: -3px 0 6px; opacity: 0.85; }
-
     .presets { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
     .preset-btn { padding: 9px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-field); color: var(--text); font-size: 13px; font-weight: 700; cursor: pointer; }
     .preset-btn.active { background: var(--accent-soft); border-color: var(--accent); color: #fff; }
-
     .input-wrap { position: relative; margin-bottom: 11px; }
     .input-wrap input { margin-bottom: 0; padding-right: 36px; }
     .input-wrap.has-sign input { padding-right: 68px; }
-    input, select, textarea {
-      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--bg-field); color: var(--text); font-size: 15px; font-family: inherit;
-      font-variant-numeric: tabular-nums; margin-bottom: 11px; outline: none;
-    }
-    input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--ring); }
+    input, select, textarea { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-field); color: var(--text); font-size: 15px; font-family: inherit; font-variant-numeric: tabular-nums; margin-bottom: 11px; outline: none; }
     textarea { min-height: 175px; resize: vertical; line-height: 1.5; }
-    input.dep-req, select.dep-req { border-color: #ef4444; box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.22); }
-
+    input.dep-req { border-color: #ef4444; box-shadow: 0 0 0 2px rgba(239,68,68,0.22); }
     .clear-x, .sign-toggle { position: absolute; top: 50%; transform: translateY(-50%); height: 26px; border-radius: 7px; border: 1px solid transparent; background: transparent; color: var(--text-dim); font-size: 12px; font-weight: 700; cursor: pointer; padding: 0; }
     .clear-x { right: 6px; width: 26px; }
-    .clear-x:hover { background: rgba(148, 163, 184, 0.14); color: var(--text); }
     .sign-toggle { right: 34px; width: 28px; border-color: var(--border); background: var(--bg-surface); }
-    .sign-toggle.is-plus { color: var(--ok); border-color: rgba(74, 222, 128, 0.45); }
-    .sign-toggle.is-minus { color: var(--high); border-color: rgba(248, 113, 113, 0.45); }
+    .sign-toggle.is-plus { color: var(--ok); border-color: rgba(74,222,128,0.45); }
+    .sign-toggle.is-minus { color: var(--high); border-color: rgba(248,113,113,0.45); }
 
-    .dep-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 11px; color: var(--text-dim); margin-bottom: 10px; }
-    .dep-legend span { display: inline-flex; align-items: center; gap: 5px; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-    .dot-req { background: #ef4444; }
-    .dot-warn { background: #f59e0b; }
+    .profile-bar { display: grid; grid-template-columns: 1fr auto auto; gap: 6px; align-items: end; margin-bottom: 11px; padding: 9px 10px; border-radius: 11px; background: var(--bg-field); border: 1px solid var(--border); }
+    .profile-bar select { margin-bottom: 0; padding: 7px 9px; font-size: 12.5px; }
+    .toggle-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; font-size: 11.5px; color: var(--text-dim); }
+    .toggle-chip { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; }
+    .toggle-chip input { width: auto; margin: 0; accent-color: var(--accent); }
 
     .seg-box { padding: 12px; border-radius: 12px; background: var(--bg-field); border: 1px solid var(--border); margin-bottom: 11px; }
     .seg-title { font-size: 11px; font-weight: 750; text-transform: uppercase; letter-spacing: 0.06em; color: #93c5fd; margin-bottom: 8px; }
-    body[data-night="red"] .seg-title { color: #fca5a5; }
-    body[data-night="amber"] .seg-title { color: #fcd34d; }
-
     .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-
     button.action-btn { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid transparent; background: var(--accent); color: #fff; font-size: 13.5px; font-weight: 700; cursor: pointer; }
     button.action-btn.save-green { background: #14532d; border-color: #166534; color: #dcfce7; }
-    button.action-btn.save-green:hover { background: #166534; }
-    body[data-night="red"] button.action-btn { background: #7f1d1d; border-color: #ef4444; color: #fecaca; }
-    body[data-night="amber"] button.action-btn { background: #78350f; border-color: #f59e0b; color: #fef3c7; }
     button.action-btn.secondary { background: var(--bg-field); border-color: var(--border); color: var(--text); }
-    button.action-btn.reset-red { color: #f87171; border-color: rgba(248, 113, 113, 0.4); }
-    button.action-btn.reset-red:hover { color: #fecaca; border-color: #ef4444; background: rgba(239, 68, 68, 0.14); }
+    button.action-btn.reset-red { color: #f87171; border-color: rgba(248,113,113,0.4); }
+    button.action-btn.confirm-armed { background: #7f1d1d; border-color: #ef4444; color: #fff; }
     button.action-btn.ghost { background: transparent; border-color: var(--border); color: var(--text-dim); font-size: 12px; padding: 8px 10px; margin-bottom: 10px; }
-    button.action-btn.ghost:hover { color: var(--text); border-color: var(--border-strong); }
-
-    .hint-warn { display: none; margin: -3px 0 11px; color: var(--high); font-size: 12px; line-height: 1.45; }
+    .hint-warn { display: none; margin: -3px 0 11px; color: var(--high); font-size: 12px; }
     .hint-warn.show { display: block; }
-
     .result { margin-top: 13px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 13px; line-height: 1.6; }
     .result.muted { color: var(--text-dim); }
     .hero-metric { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; border-radius: 11px; background: var(--bg-field); border: 1px solid var(--border); margin-bottom: 8px; }
-    .hero-value { font-size: 22px; font-weight: 850; letter-spacing: -0.02em; }
+    .hero-value { font-size: 22px; font-weight: 850; }
     .status-badge { font-size: 10.5px; font-weight: 750; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
     .risk-ok { color: var(--ok); } .risk-warn { color: var(--warn); } .risk-high { color: var(--high); }
+    .bingo-box { margin-top: 7px; padding: 8px 10px; border-radius: 9px; background: rgba(250,204,21,0.08); border: 1px solid rgba(250,204,21,0.35); font-size: 12px; color: var(--text); }
+    .copy-summary-btn { margin-top: 8px; width: auto; padding: 5px 11px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-field); color: var(--text); font-size: 11.5px; font-weight: 700; cursor: pointer; }
 
-    .compass-row { display: grid; grid-template-columns: 74px 1fr; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 12px; background: var(--bg-field); border: 1px solid var(--border); margin-bottom: 11px; }
-    .compass-svg { width: 74px; height: 74px; display: block; }
+    .compass-row { display: grid; grid-template-columns: 92px 1fr; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 12px; background: var(--bg-field); border: 1px solid var(--border); margin-bottom: 11px; }
+    .compass-svg { width: 92px; height: 92px; display: block; }
     .compass-meta { font-size: 12px; color: var(--text-dim); line-height: 1.5; }
     .compass-meta b { color: var(--text); }
 
@@ -419,45 +260,128 @@
     .relief-brief-v { font-size: 12.5px; font-weight: 750; }
     .relief-brief-sub { color: var(--text-dim); font-size: 10px; display: block; margin-top: 2px; }
     .relief-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 10.5px; color: var(--text-dim); margin-bottom: 8px; }
-    .relief-legend span { display: inline-flex; align-items: center; gap: 5px; }
     .lg-swatch { width: 12px; height: 4px; border-radius: 999px; display: inline-block; }
     .relief-chart-wrap svg { width: 100%; height: auto; display: block; overflow: visible; }
     .relief-chart-foot { margin-top: 6px; font-size: 10.5px; color: var(--text-dim); }
-
-    .obs-note { margin-top: 11px; padding: 10px 12px; border-radius: 10px; background: var(--bg-field); border-left: 3px solid var(--warn); color: var(--text-dim); font-size: 11.5px; line-height: 1.5; }
-    body[data-night="red"] .obs-note { border-left-color: #ef4444; }
-    body[data-night="amber"] .obs-note { border-left-color: #f59e0b; }
-
+    .obs-note { margin-top: 11px; padding: 11px 12px; border-radius: 10px; background: var(--bg-field); border-left: 3px solid var(--warn); color: var(--text-dim); font-size: 11.5px; line-height: 1.5; }
+    .obs-note.obs-danger { border-left-color: var(--high); background: rgba(248,113,113,0.06); }
+    .obs-note b { color: var(--text); }
+    .obs-list { margin: 6px 0 0; padding-left: 16px; }
+    .obs-list li { margin-bottom: 4px; }
     .history-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
-    .history-item { padding: 10px 12px; border-radius: 10px; background: var(--bg-field); border: 1px solid var(--border); font-size: 12.5px; line-height: 1.5; }
-    .history-meta { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #93c5fd; margin-bottom: 4px; }
-    body[data-night="red"] .history-meta { color: #fca5a5; }
-    body[data-night="amber"] .history-meta { color: #fcd34d; }
+    .history-item { padding: 10px 12px; border-radius: 10px; background: var(--bg-field); border: 1px solid var(--border); font-size: 12.5px; }
+    .history-meta { display: flex; justify-content: space-between; font-size: 11px; color: #93c5fd; margin-bottom: 4px; gap: 6px; }
     .history-meta-right { display: inline-flex; align-items: center; gap: 8px; }
+    .history-tags { margin-top: 4px; font-size: 10.5px; color: var(--text-dim); }
     .history-del-btn { width: auto; padding: 2px 7px; border-radius: 6px; border: 1px solid rgba(248,113,113,0.35); background: transparent; color: #fca5a5; font-size: 11px; cursor: pointer; }
-    .history-del-btn:hover { background: #dc2626; color: #fff; }
+    .backup-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
     .export-box { display: none; margin-top: 10px; min-height: 110px; font-size: 12px; }
     .export-box.show { display: block; }
 
     @media (max-width: 520px) {
       .shell { padding: 12px; border-radius: 15px; }
       h1 { font-size: 18px; }
-      .grid2, .grid3, .row-3, .nav-aux { grid-template-columns: 1fr; }
+      .ua-clock { font-size: 11px; padding: 3px 6px; }
+      .grid2, .grid3, .row-3, .nav-aux, .weather-row, .backup-row { grid-template-columns: 1fr; }
+      .alert-row { grid-template-columns: 1fr 1fr 1fr; }
+      .alert-row > div:first-child { grid-column: 1 / -1; }
+      .weather-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .nav-main { gap: 4px; }
       .nav-main .nav-btn { font-size: 9.5px; min-height: 48px; }
+      .mini-summary { max-width: 145px; }
     }
   </style>
 </head>
 <body data-theme="slate" data-night="off">
   <div class="shell">
-    <div class="topbar is-home" id="tabBrand" role="button" tabindex="0" title="Головна — Килим">
+    <div class="topbar" id="tabBrand" role="button" tabindex="0">
       <div class="brand-group">
         <h1>Килим</h1>
+        <span class="ua-clock" id="uaClock" title="Точний час по Україні (Europe/Kyiv)">
+          <span class="ua-clock-tag">UA</span>
+          <span id="uaClockTime">--:--:--</span>
+        </span>
+        <span class="net-pill" id="netOfflinePill">Офлайн</span>
       </div>
       <div class="topbar-actions">
-        <button type="button" class="chip-btn" id="themeCycleBtn" title="Перемкнути тему оформлення">Тема: Графіт</button>
-        <button type="button" class="chip-btn night" id="nightBtn" title="Перемкнути нічний режим">Ніч</button>
+        <button type="button" class="chip-btn" id="lockBtn" title="Блокування випадкових дотиків">
+          <svg class="pixel-ico" id="lockPixelSvg" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"></svg>
+        </button>
+        <button type="button" class="chip-btn" id="themeCycleBtn">Графіт</button>
+        <button type="button" class="chip-btn night" id="nightBtn">Ніч</button>
       </div>
+    </div>
+
+    <div class="split-cards" id="splitCards">
+      <section class="widget-card alert-card state-warn" id="alertCard" aria-label="Повітряна тривога">
+        <div class="widget-head">
+          <span class="widget-title">Килим · Повітряна тривога</span>
+          <div class="widget-head-actions">
+            <span class="mini-summary" id="alertMiniSummary">—</span>
+            <span class="alert-pill is-warn" id="alertPill"><span class="alert-dot"></span><span id="alertPillText">Перевірка…</span></span>
+            <button type="button" class="collapse-mini-btn" id="alertCollapseBtn" aria-expanded="true">Згорнути ▲</button>
+          </div>
+        </div>
+        <div class="widget-body" id="alertBody">
+          <div class="alert-row">
+            <div>
+              <label for="alertRegionSelect">Область</label>
+              <select id="alertRegionSelect"></select>
+            </div>
+            <button type="button" class="mini-btn" id="alertSoundBtn" title="Звуковий сигнал при переході в тривогу">
+              <svg class="pixel-ico" id="soundPixelSvg" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"></svg>
+              <span id="alertSoundLabel">Вимк</span>
+            </button>
+            <button type="button" class="mini-btn" id="alertRefreshBtn">↻</button>
+            <a class="mini-link" href="https://map.ukrainealarm.com" target="_blank" rel="noopener noreferrer">Карта ↗</a>
+          </div>
+          <div class="alert-meta">
+            <span id="alertMetaText">Моніторинг обраної області (5 хв)</span>
+            <span id="alertUpdatedText">—</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="widget-card weather-card" id="weatherCard" aria-label="Погода">
+        <div class="widget-head">
+          <span class="widget-title">Погода по населених пунктах</span>
+          <div class="widget-head-actions">
+            <span class="mini-summary" id="weatherMiniSummary">—</span>
+            <button type="button" class="mini-btn" id="savePlaceBtn" title="Зберегти поточний НП у швидкі пресети">★ Зберегти НП</button>
+            <a class="mini-link windy-link" id="windyLink" href="https://www.windy.com/" target="_blank" rel="noopener noreferrer">Windy ↗</a>
+            <button type="button" class="mini-btn" id="weatherRefreshBtn">↻</button>
+            <button type="button" class="collapse-mini-btn" id="weatherCollapseBtn" aria-expanded="true">Згорнути ▲</button>
+          </div>
+        </div>
+        <div class="widget-body" id="weatherBody">
+          <div class="preset-places" id="presetPlacesBar"></div>
+          <div class="weather-row">
+            <div>
+              <label for="weatherRegionSelect">Область</label>
+              <select id="weatherRegionSelect"></select>
+            </div>
+            <div class="search-wrap">
+              <label for="weatherSearchInput">Пошук НП (OSM · лише обрана область)</label>
+              <input id="weatherSearchInput" type="text" autocomplete="off" />
+              <div class="search-results" id="weatherSearchResults"></div>
+            </div>
+          </div>
+          <div class="weather-grid">
+            <div class="w-cell">Температура<b id="wTemp">—</b></div>
+            <div class="w-cell">Вітер<b id="wWind">—</b></div>
+            <div class="w-cell">Пориви<b id="wGust">—</b></div>
+            <div class="w-cell">Напрямок<b id="wDir">—</b></div>
+            <div class="w-cell">Тиск<b id="wPress">—</b></div>
+            <div class="w-cell">Вологість<b id="wHum">—</b></div>
+            <div class="w-cell">Хмарність<b id="wCloud">—</b></div>
+            <div class="w-cell">Опади<b id="wPrecip">—</b></div>
+          </div>
+          <div class="live-foot">
+            <span id="liveUpdatedText">Погода: —</span>
+            <button type="button" class="apply-wind-btn" id="applyWindBtn">Підставити пориви у Вітер / вага</button>
+          </div>
+        </div>
+      </section>
     </div>
 
     <div class="telemetry-strip">
@@ -467,7 +391,7 @@
 
     <div class="nav-wrap">
       <div class="nav-aux">
-        <button type="button" class="nav-btn" id="tabHistory" title="Історія розрахунків">
+        <button type="button" class="nav-btn" id="tabHistory">
           <svg class="pixel-clock" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">
             <rect x="4" y="0" width="4" height="1" fill="currentColor" /><rect x="2" y="1" width="2" height="1" fill="currentColor" /><rect x="8" y="1" width="2" height="1" fill="currentColor" />
             <rect x="1" y="2" width="1" height="2" fill="currentColor" /><rect x="10" y="2" width="1" height="2" fill="currentColor" /><rect x="0" y="4" width="1" height="4" fill="currentColor" />
@@ -480,27 +404,12 @@
         <button type="button" class="nav-btn" id="tabNotes">Нотатки</button>
       </div>
 
-      <div class="nav-main" role="tablist" aria-label="Основні розрахунки">
-        <button type="button" class="nav-btn active" id="tabLoop" title="Маршрут у круг">
-          <svg class="nav-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.3-3.4" /><path d="M11 2.5h2.5V5" /></svg>
-          <span>Маршрут</span>
-        </button>
-        <button type="button" class="nav-btn" id="tabSteps" title="Розрахунок mAh">
-          <svg class="nav-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="4.5" width="11" height="7" rx="1.5" /><path d="M14.5 6.5v3" /><path d="M5 8h4M7 6v4" /></svg>
-          <span>mAh</span>
-        </button>
-        <button type="button" class="nav-btn" id="tabTarget" title="Ціль / mAh">
-          <svg class="nav-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="5" /><circle cx="8" cy="8" r="1.8" fill="currentColor" stroke="none" /></svg>
-          <span>Ціль</span>
-        </button>
-        <button type="button" class="nav-btn" id="tabRelief" title="Рельєф">
-          <svg class="nav-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 12.5L6 6.5l3 4 2.5-3 3 5z" /></svg>
-          <span>Рельєф</span>
-        </button>
-        <button type="button" class="nav-btn" id="tabEnv" title="Вага / вітер">
-          <svg class="nav-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 6h8.5a2 2 0 1 0-1.4-3.4" /><path d="M2 10h10.5a1.8 1.8 0 1 1-1.2 3.1" /></svg>
-          <span>Вітер / вага</span>
-        </button>
+      <div class="nav-main" role="tablist">
+        <button type="button" class="nav-btn active" id="tabLoop"><svg class="nav-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 8a5 5 0 1 1-1.3-3.4" /><path d="M11 2.5h2.5V5" /></svg><span>Маршрут</span></button>
+        <button type="button" class="nav-btn" id="tabSteps"><svg class="nav-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4.5" width="11" height="7" rx="1.5" /><path d="M14.5 6.5v3" /><path d="M5 8h4M7 6v4" /></svg><span>mAh</span></button>
+        <button type="button" class="nav-btn" id="tabTarget"><svg class="nav-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="5" /><circle cx="8" cy="8" r="1.8" fill="currentColor" stroke="none" /></svg><span>Ціль</span></button>
+        <button type="button" class="nav-btn" id="tabRelief"><svg class="nav-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M1.5 12.5L6 6.5l3 4 2.5-3 3 5z" /></svg><span>Рельєф</span></button>
+        <button type="button" class="nav-btn" id="tabEnv"><svg class="nav-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 6h8.5a2 2 0 1 0-1.4-3.4" /><path d="M2 10h10.5a1.8 1.8 0 1 1-1.2 3.1" /></svg><span>Вітер / вага</span></button>
       </div>
     </div>
 
@@ -508,22 +417,21 @@
       <div id="modeLoop">
         <label>Батка (mAh)</label>
         <div class="presets">
-          <button type="button" class="preset-btn" id="preset90" data-batt="90000">90 000</button>
-          <button type="button" class="preset-btn" id="preset118" data-batt="118000">118 000</button>
+          <button type="button" class="preset-btn" id="preset90">90 000</button>
+          <button type="button" class="preset-btn" id="preset118">118 000</button>
         </div>
-        <div class="input-wrap"><input id="loopBatt" type="text" inputmode="decimal" /><button type="button" class="clear-x" data-clear-target="loopBatt" aria-label="Очистити">✕</button></div>
+        <div class="input-wrap"><input id="loopBatt" type="text" inputmode="decimal" /><button type="button" class="clear-x" data-clear-target="loopBatt">✕</button></div>
         <label for="loopKm">Загальний маршрут в круг (км)</label>
-        <div class="input-wrap"><input id="loopKm" type="text" inputmode="decimal" /><button type="button" class="clear-x" data-clear-target="loopKm" aria-label="Очистити">✕</button></div>
+        <div class="input-wrap"><input id="loopKm" type="text" inputmode="decimal" /><button type="button" class="clear-x" data-clear-target="loopKm">✕</button></div>
         <div id="loopHint" class="hint-warn"></div>
         <div class="row">
           <button class="action-btn secondary reset-red" id="loopResetBtn" type="button">Скинути</button>
           <button class="action-btn save-green" id="loopCalcBtn" type="button">Записати зараз</button>
         </div>
-        <div id="loopResult" class="result muted">Авторозрахунок і автозапис в історію активні. Маршрут і батка діляться на 2.</div>
+        <div id="loopResult" class="result muted">Авторозрахунок і автозапис в історію активні.</div>
       </div>
 
       <div id="modeSteps" style="display:none;">
-        <button type="button" class="action-btn ghost" id="fillExampleBtn">Підставити приклад значень</button>
         <div class="grid2">
           <div><label for="d1Input">Дистанція 1 (м)</label><div class="input-wrap"><input id="d1Input" type="text" inputmode="decimal" /><button type="button" class="clear-x" data-clear-target="d1Input">✕</button></div></div>
           <div><label for="m1Input">Загалом mAh на Дистанції 1</label><div class="input-wrap"><input id="m1Input" type="text" inputmode="decimal" /><button type="button" class="clear-x" data-clear-target="m1Input">✕</button></div></div>
@@ -537,31 +445,30 @@
           <button class="action-btn secondary reset-red" id="resetBtn" type="button">Скинути</button>
           <button class="action-btn save-green" id="calcStepsBtn" type="button">Записати зараз</button>
         </div>
-        <div id="result" class="result muted">Авторозрахунок і автозапис активні. При різниці 2000 м колонка D = (mAh/км) / 2.</div>
+        <div id="result" class="result muted">Авторозрахунок і автозапис активні.</div>
       </div>
 
       <div id="modeTarget" style="display:none;">
         <button type="button" class="action-btn ghost" id="tgtUseLastRateBtn">Підставити останній розхід mAh/км</button>
         <div class="grid2">
           <div class="seg-box">
-            <div class="seg-title">Факт (загальна витрата)</div>
+            <div class="seg-title">Факт</div>
             <label for="tgtBaseDistKm">Пройдена дистанція (км)</label>
             <div class="input-wrap"><input id="tgtBaseDistKm" type="text" inputmode="decimal" /><button type="button" class="clear-x" data-clear-target="tgtBaseDistKm">✕</button></div>
-            <label for="tgtBaseMah">Загалом витрачено mAh</label>
+            <label for="tgtBaseMah">Витрачено mAh</label>
             <div class="input-wrap"><input id="tgtBaseMah" type="text" inputmode="decimal" /><button type="button" class="clear-x" data-clear-target="tgtBaseMah">✕</button></div>
-            <button type="button" class="action-btn ghost" id="tgtCopyRateBtn" style="margin-bottom:0;">Перенести розхід у 2-гу колонку</button>
+            <button type="button" class="action-btn ghost" id="tgtCopyRateBtn" style="margin-bottom:0;">Перенести розхід →</button>
           </div>
           <div class="seg-box">
             <div class="seg-title">Витрата на 1 км</div>
-            <label for="tgtRateMahKm">Актуальний розхід (mAh/км)</label>
+            <label for="tgtRateMahKm">Розхід (mAh/км)</label>
             <div class="input-wrap"><input id="tgtRateMahKm" type="text" inputmode="decimal" /><button type="button" class="clear-x" data-clear-target="tgtRateMahKm">✕</button></div>
             <label for="tgtRemKm">Залишилось до цілі (км)</label>
             <div class="input-wrap"><input id="tgtRemKm" type="text" inputmode="decimal" /><button type="button" class="clear-x" data-clear-target="tgtRemKm">✕</button></div>
-            <label for="tgtBattMah">Ємність батки (mAh)</label>
+            <label for="tgtBattMah">Батка (mAh)</label>
             <div class="input-wrap" style="margin-bottom:0;"><input id="tgtBattMah" type="text" inputmode="decimal" /><button type="button" class="clear-x" data-clear-target="tgtBattMah">✕</button></div>
           </div>
         </div>
-        <div id="targetHint" class="hint-warn"></div>
         <div class="row">
           <button class="action-btn secondary reset-red" id="targetResetBtn" type="button">Скинути</button>
           <button class="action-btn save-green" id="targetCalcBtn" type="button">Записати зараз</button>
@@ -571,53 +478,76 @@
 
       <div id="modeRelief" style="display:none;">
         <div class="grid2">
-          <div><label for="relHomeSeaM">Висота точки зльоту над морем (м)</label><div class="field-note">на землі борт = 0 м</div><div class="input-wrap"><input id="relHomeSeaM" type="text" inputmode="decimal" /><button type="button" class="clear-x" data-clear-target="relHomeSeaM">✕</button></div></div>
-          <div><label for="relTargetSeaM">Висота над морем над ціллю (м)</label><div class="field-note">перепад землі рахується автоматично</div><div class="input-wrap"><input id="relTargetSeaM" type="text" inputmode="decimal" /><button type="button" class="clear-x" data-clear-target="relTargetSeaM">✕</button></div></div>
+          <div><label for="relHomeSeaM">Висота зльоту над морем (м)</label><div class="input-wrap"><input id="relHomeSeaM" type="text" inputmode="decimal" /><button type="button" class="clear-x" data-clear-target="relHomeSeaM">✕</button></div></div>
+          <div><label for="relTargetSeaM">Висота цілі над морем (м)</label><div class="input-wrap"><input id="relTargetSeaM" type="text" inputmode="decimal" /><button type="button" class="clear-x" data-clear-target="relTargetSeaM">✕</button></div></div>
         </div>
         <div class="grid2">
-          <div><label for="relStartAltM">Фактична висота на борті (м)</label><div class="field-note">опційно, від 0 м на зльоті</div><div class="input-wrap has-sign"><input id="relStartAltM" type="text" inputmode="text" /><button type="button" class="sign-toggle" data-sign-target="relStartAltM" title="Перемкнути + / -">±</button><button type="button" class="clear-x" data-clear-target="relStartAltM">✕</button></div></div>
-          <div><label for="relDistKm">Дистанція до цілі (км)</label><div class="field-note">опційно, для підпису ухилу</div><div class="input-wrap"><input id="relDistKm" type="text" inputmode="decimal" /><button type="button" class="clear-x" data-clear-target="relDistKm">✕</button></div></div>
+          <div><label for="relStartAltM">Фактична висота на борті (м)</label><div class="input-wrap has-sign"><input id="relStartAltM" type="text" /><button type="button" class="sign-toggle" data-sign-target="relStartAltM">±</button><button type="button" class="clear-x" data-clear-target="relStartAltM">✕</button></div></div>
+          <div><label for="relDistKm">Дистанція до цілі (км)</label><div class="input-wrap"><input id="relDistKm" type="text" inputmode="decimal" /><button type="button" class="clear-x" data-clear-target="relDistKm">✕</button></div></div>
         </div>
-        <div id="reliefHint" class="hint-warn"></div>
         <div class="row">
           <button class="action-btn secondary reset-red" id="reliefResetBtn" type="button">Скинути</button>
           <button class="action-btn save-green" id="reliefCalcBtn" type="button">Записати зараз</button>
         </div>
         <div id="reliefResult" class="result muted">Вкажи висоту точки зльоту та цілі над морем (м).</div>
+        <button type="button" class="copy-summary-btn" id="copyReliefSummaryBtn">Копіювати зведення</button>
         <div id="reliefChartWrap" class="relief-chart-wrap" style="display:none;">
           <div class="relief-chart-head"><span>Підказка по висотах</span><span id="reliefChartLegend">Зліт = 0 м</span></div>
           <div class="relief-brief-grid" id="reliefBriefGrid"></div>
           <div class="relief-legend" id="reliefLegend"></div>
-          <svg id="reliefChartSvg" viewBox="0 0 380 185" role="img" aria-label="Графік рельєфу"></svg>
+          <svg id="reliefChartSvg" viewBox="0 0 380 185"></svg>
           <div class="relief-chart-foot">0 м на графіку — земля в точці зльоту, а не рівень моря.</div>
         </div>
-        <div class="obs-note"><b>Нагадування:</b> рельєф не показує ЛЕП, вежі зв’язку, крани та високі дерева. У низинах можлива втрата телеметрії.</div>
+        <div class="obs-note obs-danger">
+          <b>Увага! Рельєф та синтетичні (штучні) перешкоди:</b>
+          <ul class="obs-list">
+            <li><b>Не враховуються картою висот:</b> ЛЕП (високовольтні дроти й опори), вежі мобільного зв’язку, баштові крани, димові труби, вітряки, мости, естакади та висока забудова.</li>
+            <li><b>Природні перешкоди:</b> лісосмуги та поодинокі дерева (часто додають +15…30 м до землі).</li>
+            <li><b>Рельєф між точками:</b> графік показує різницю лише між зльотом і ціллю — проміжні пагорби, хребти та перепади можуть бути вищими за кінцеву точку.</li>
+            <li><b>Похибка датчиків:</b> барометричний альтиметр дрейфує при зміні тиску та температури; завжди тримай безпечний запас висоти.</li>
+          </ul>
+        </div>
       </div>
 
       <div id="modeEnv" style="display:none;">
+        <div class="profile-bar">
+          <div>
+            <label for="profileSelect" style="margin-bottom:3px;font-size:10.5px;">Профіль борту</label>
+            <select id="profileSelect"></select>
+          </div>
+          <button type="button" class="mini-btn" id="profileSaveBtn">Зберегти</button>
+          <button type="button" class="mini-btn reset-red" id="profileDelBtn">✕</button>
+        </div>
+
         <button type="button" class="action-btn ghost" id="envUseLastRateBtn">Підставити останній розхід mAh/км</button>
+        <div class="toggle-row">
+          <label class="toggle-chip"><input type="checkbox" id="usePressureCorr" checked /> Поправка на тиск/густину</label>
+          <label class="toggle-chip"><input type="checkbox" id="useReliefCorr" checked /> Врахувати Δ висот (з Рельєфу)</label>
+        </div>
+
         <div class="compass-row">
-          <svg class="compass-svg" viewBox="0 0 80 80" aria-label="Вектор вітру та руху">
-            <circle cx="40" cy="40" r="34" fill="none" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="3 3" />
-            <line x1="40" y1="68" x2="40" y2="16" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" />
-            <polygon points="40,10 35,20 45,20" fill="var(--accent)" />
-            <g id="windArrowGroup" transform="rotate(90 40 40)">
-              <line x1="40" y1="62" x2="40" y2="24" stroke="var(--ok)" stroke-width="2.5" stroke-linecap="round" />
-              <polygon points="40,18 36,27 44,27" fill="var(--ok)" />
+          <svg class="compass-svg" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="34" fill="none" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="3 3" />
+            <text x="50" y="11" text-anchor="middle" font-size="9" font-weight="800" fill="var(--text)">Пн</text>
+            <text x="50" y="96" text-anchor="middle" font-size="9" font-weight="700" fill="var(--text-dim)">Пд</text>
+            <text x="6" y="53" text-anchor="middle" font-size="9" font-weight="700" fill="var(--text-dim)">Зх</text>
+            <text x="94" y="53" text-anchor="middle" font-size="9" font-weight="700" fill="var(--text-dim)">Сх</text>
+            <line x1="50" y1="74" x2="50" y2="28" stroke="var(--accent)" stroke-width="2.3" stroke-linecap="round" />
+            <polygon points="50,21 45,30 55,30" fill="var(--accent)" />
+            <g id="windArrowGroup" transform="rotate(90 50 50)">
+              <line x1="50" y1="70" x2="50" y2="32" stroke="var(--ok)" stroke-width="2.6" stroke-linecap="round" />
+              <polygon points="50,24 45,34 55,34" fill="var(--ok)" />
             </g>
           </svg>
           <div class="compass-meta" id="windCompassText">
-            <div>Крейсер: <b>20 м/с</b> · Вітер: <b>0 м/с</b></div>
+            <div>Крейсер: <b>—</b> · Вітер: <b>0 м/с</b></div>
             <div>Туди: <b>Боковий</b> · Назад: <b>Попутній</b></div>
+            <div>Вектор: <b>—</b></div>
           </div>
-        </div>
-        <div class="dep-legend">
-          <span><i class="dot dot-req"></i> Обов’язково для розрахунку</span>
-          <span><i class="dot dot-warn"></i> Потрібно в парі з іншим полем</span>
         </div>
         <div class="grid3">
           <div><label for="envBaseRate">Витрата (mAh/км)</label><div class="input-wrap"><input id="envBaseRate" type="text" inputmode="decimal" /><button type="button" class="clear-x" data-clear-target="envBaseRate">✕</button></div></div>
-          <div><label for="envCruiseMs">Крейсер (м/с)</label><div class="input-wrap"><input id="envCruiseMs" type="text" inputmode="decimal" value="20" /><button type="button" class="clear-x" data-clear-target="envCruiseMs">✕</button></div></div>
+          <div><label for="envCruiseMs">Крейсер (м/с)</label><div class="input-wrap"><input id="envCruiseMs" type="text" inputmode="decimal" /><button type="button" class="clear-x" data-clear-target="envCruiseMs">✕</button></div></div>
           <div><label for="envPayloadKg">Вантаж туди (кг)</label><div class="input-wrap"><input id="envPayloadKg" type="text" inputmode="decimal" /><button type="button" class="clear-x" data-clear-target="envPayloadKg">✕</button></div></div>
         </div>
         <div class="grid2">
@@ -625,9 +555,11 @@
           <div><label for="envDrag">Парусність вантажу</label><select id="envDrag"><option value="0.85">Компактний</option><option value="1" selected>Середній</option><option value="1.25">Об’ємний</option></select></div>
         </div>
         <div class="grid2">
-          <div><label for="envBattMah">Ємність батки (mAh)</label><div class="input-wrap"><input id="envBattMah" type="text" inputmode="decimal" /><button type="button" class="clear-x" data-clear-target="envBattMah">✕</button></div></div>
+          <div><label for="envEmptyKg">Вага порожнього (кг)</label><div class="input-wrap"><input id="envEmptyKg" type="text" inputmode="decimal" /><button type="button" class="clear-x" data-clear-target="envEmptyKg">✕</button></div></div>
           <div><label for="envReservePct">Запас по батці (%)</label><div class="input-wrap"><input id="envReservePct" type="text" inputmode="decimal" /><button type="button" class="clear-x" data-clear-target="envReservePct">✕</button></div></div>
         </div>
+        <label for="envBattMah">Ємність батки (mAh)</label>
+        <div class="input-wrap"><input id="envBattMah" type="text" inputmode="decimal" /><button type="button" class="clear-x" data-clear-target="envBattMah">✕</button></div>
         <div class="seg-box">
           <div class="seg-title">Туди (з вантажем)</div>
           <div class="grid2">
@@ -636,22 +568,22 @@
           </div>
         </div>
         <div class="seg-box">
-          <div class="seg-title">Назад (без вантажу, 0 кг)</div>
+          <div class="seg-title">Назад (0 кг)</div>
           <div class="grid2">
             <div><label for="envDistBackKm">Дистанція (км)</label><div class="input-wrap" style="margin-bottom:0;"><input id="envDistBackKm" type="text" inputmode="decimal" /><button type="button" class="clear-x" data-clear-target="envDistBackKm">✕</button></div></div>
             <div><label for="envWindDirBack">Вітер</label><select id="envWindDirBack" style="margin-bottom:0;"><option value="cross">Боковий</option><option value="head">Зустрічний</option><option value="loop">Круговий</option><option value="tail" selected>Попутній</option></select></div>
           </div>
         </div>
-        <div id="envHint" class="hint-warn"></div>
         <div class="row">
           <button class="action-btn secondary reset-red" id="envResetBtn" type="button">Скинути</button>
           <button class="action-btn save-green" id="envCalcBtn" type="button">Записати зараз</button>
         </div>
-        <div id="envResult" class="result muted">Авторозрахунок і автозапис активні.</div>
+        <div id="envResult" class="result muted">Впиши витрату (mAh/км), крейсер (м/с) і вагу порожнього борта (кг).</div>
+        <button type="button" class="copy-summary-btn" id="copyEnvSummaryBtn">Копіювати зведення</button>
       </div>
 
       <div id="modeNotes" style="display:none;">
-        <label for="notesArea">Нотатки для інформації (локальне сховище)</label>
+        <label for="notesArea">Нотатки (локальне сховище)</label>
         <textarea id="notesArea"></textarea>
         <div class="row-3">
           <button class="action-btn secondary reset-red" id="notesClearBtn" type="button">Очистити</button>
@@ -667,6 +599,11 @@
           <button class="action-btn secondary" id="historyExportBtn" type="button">Експорт тексту</button>
           <button class="action-btn" id="historyRefreshBtn" type="button">Оновити</button>
         </div>
+        <div class="backup-row">
+          <button class="action-btn secondary" id="backupExportBtn" type="button">↓ Резервна копія (JSON)</button>
+          <button class="action-btn secondary" id="backupImportBtn" type="button">↑ Імпорт копії (JSON)</button>
+          <input type="file" id="backupFileInput" accept="application/json,.json" style="display:none;" />
+        </div>
         <textarea id="historyExportBox" class="export-box" readonly></textarea>
         <div id="historyList" class="history-list"><div class="muted">Історія поки порожня.</div></div>
       </div>
@@ -675,115 +612,626 @@
 
   <script>
     (function () {
-      const DEFAULT_EMPTY_KG = 15, DEFAULT_CRUISE_MS = 20;
+      try {
+        const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230b0f17'/%3E%3Crect x='14' y='14' width='164' height='164' rx='30' fill='none' stroke='%233b82f6' stroke-width='6'/%3E%3Ctext x='96' y='118' font-family='system-ui,sans-serif' font-size='84' font-weight='800' text-anchor='middle' fill='%2338bdf8'%3E%D0%9A%3C/text%3E%3C/svg%3E";
+        const manifestObj = {
+          name: 'Килим', short_name: 'Килим', lang: 'uk', start_url: './',
+          display: 'standalone', orientation: 'portrait',
+          background_color: '#0b0f17', theme_color: '#0b0f17',
+          icons: [
+            { src: iconSvg, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+            { src: iconSvg, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+          ]
+        };
+        const manifestEl = document.getElementById('kylymManifest');
+        if (manifestEl && location.protocol !== 'file:') {
+          manifestEl.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj));
+        }
+      } catch (e) {}
+
+      const ALERT_REGIONS = ['м. Київ', 'Київська область', 'Харківська область', 'Донецька область'];
+      const WEATHER_REGIONS = [
+        { name: 'м. Київ', lat: 50.4501, lon: 30.5234 },
+        { name: 'Київська область', lat: 50.4501, lon: 30.5234 },
+        { name: 'Харківська область', lat: 49.9935, lon: 36.2304 },
+        { name: 'Донецька область', lat: 48.7389, lon: 37.5844 }
+      ];
+
+      const STORAGE_BUNDLE_KEY = 'kylym_bundle_v1';
+      const DEFAULT_EMPTY_KG = null, DEFAULT_CRUISE_MS = null;
       const NOTES_STORAGE_KEY = 'kylym_notes_v1', HISTORY_STORAGE_KEY = 'kylym_history_v1';
-      const LAST_RATE_KEY = 'kylym_last_rate_v1', STATE_STORAGE_KEY = 'kylym_state_v5';
+      const LAST_RATE_KEY = 'kylym_last_rate_v1', STATE_STORAGE_KEY = 'kylym_state_v6';
       const THEME_STORAGE_KEY = 'kylym_theme_v1', NIGHT_STORAGE_KEY = 'kylym_night_v1';
+      const ALERT_REGION_KEY = 'kylym_alert_region_v7', WEATHER_PLACE_KEY = 'kylym_weather_place_v7';
+      const ALERT_CACHE_KEY = 'kylym_alert_cache_v7', ALERT_SOUND_KEY = 'kylym_alert_sound_v1';
+      const PRESET_PLACES_KEY = 'kylym_preset_places_v1', PROFILES_KEY = 'kylym_profiles_v1';
+      const ALERT_COLLAPSED_KEY = 'kylym_alert_collapsed_v1', WEATHER_COLLAPSED_KEY = 'kylym_weather_collapsed_v1';
+      const ALERT_POLL_MS = 5 * 60 * 1000, WEATHER_POLL_MS = 5 * 60 * 1000;
       const THEMES = ['slate', 'mono', 'hud', 'day'];
       const THEME_LABELS = { slate: 'Графіт', mono: 'Мінімал', hud: 'HUD', day: 'День' };
       const NIGHT_MODES = ['off', 'red', 'amber'];
-      const NIGHT_LABELS = { off: 'Ніч', red: 'Ніч: Червона', amber: 'Ніч: Бурштин' };
-      const MAX_HISTORY = 50, AUTO_LOG_DELAY_MS = 900;
+      const NIGHT_LABELS = { off: 'Ніч', red: 'Червона', amber: 'Бурштин' };
+      const MAX_HISTORY = 80, AUTO_LOG_DELAY_MS = 900, MAX_PLACES = 5;
 
       const FIELD_IDS = [
         'loopBatt','loopKm','d1Input','m1Input','d2Input','m2Input',
         'tgtBaseDistKm','tgtBaseMah','tgtRateMahKm','tgtRemKm','tgtBattMah',
         'relHomeSeaM','relTargetSeaM','relStartAltM','relDistKm',
-        'envBaseRate','envCruiseMs','envPayloadKg','envWindMs','envDrag',
+        'envBaseRate','envCruiseMs','envPayloadKg','envEmptyKg','envWindMs','envDrag',
         'envBattMah','envReservePct','envDistThereKm','envWindDirThere','envDistBackKm','envWindDirBack'
       ];
 
       let lastRateMahKm = null, activeMode = 'loop', currentTheme = 'slate', currentNight = 'off', statusFlashTimer = null;
-      const autoLogTimers = {}, lastLoggedByTab = {};
+      let latestWindGustMs = null, latestWindDegFrom = null, latestPressureHpa = null, latestTempC = null, userLockedWindDir = false;
+      let selectedWeatherPlace = { name: 'Харків', region: 'Харківська область', lat: 49.9935, lon: 36.2304 };
+      let searchDebounce = null, searchSeq = 0, isFetchingAlerts = false;
+      let activeAlertRegion = '', lastAlertState = null, alertSoundOn = false, uiLocked = false;
+      let alertCollapsed = false, weatherCollapsed = false;
+      let lastAlertSuccessTs = 0, lastWeatherSuccessTs = 0, ntpOffsetMs = 0;
+      let lastEnvSummaryText = '', lastReliefSummaryText = '';
+      const autoLogTimers = {}, lastLoggedByTab = {}, confirmTimers = {};
 
-      function flashStatus(text) {
-        subStatusText.textContent = text;
-        clearTimeout(statusFlashTimer);
-        statusFlashTimer = setTimeout(function () { subStatusText.textContent = ''; }, 2200);
+      const uaTimeFormatter = new Intl.DateTimeFormat('uk-UA', {
+        timeZone: 'Europe/Kyiv', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+      });
+
+      function applyAlertCollapsed(collapsed) {
+        alertCollapsed = Boolean(collapsed);
+        alertCard.classList.toggle('is-collapsed', alertCollapsed);
+        alertCollapseBtn.textContent = alertCollapsed ? 'Розгорнути ▼' : 'Згорнути ▲';
+        alertCollapseBtn.setAttribute('aria-expanded', alertCollapsed ? 'false' : 'true');
+        try { localStorage.setItem(ALERT_COLLAPSED_KEY, alertCollapsed ? '1' : '0'); } catch (e) {}
+        writeBundleMirror();
       }
-      function parseNum(raw) {
-        const s = String(raw || '').trim().replace(',', '.').replace(/\s+/g, '');
-        if (!s || s === '+' || s === '-') return null;
-        const n = Number(s); return Number.isFinite(n) ? n : null;
+      function applyWeatherCollapsed(collapsed) {
+        weatherCollapsed = Boolean(collapsed);
+        weatherCard.classList.toggle('is-collapsed', weatherCollapsed);
+        weatherCollapseBtn.textContent = weatherCollapsed ? 'Розгорнути ▼' : 'Згорнути ▲';
+        weatherCollapseBtn.setAttribute('aria-expanded', weatherCollapsed ? 'false' : 'true');
+        try { localStorage.setItem(WEATHER_COLLAPSED_KEY, weatherCollapsed ? '1' : '0'); } catch (e) {}
+        writeBundleMirror();
       }
-      function formatDuration(sec) {
-        if (!Number.isFinite(sec) || sec <= 0) return '—';
-        const t = Math.round(sec), h = Math.floor(t/3600), m = Math.floor((t%3600)/60), s = t%60;
-        return h > 0 ? h + ' год ' + String(m).padStart(2,'0') + ' хв' : m + ':' + String(s).padStart(2,'0');
+      function updateWeatherMiniSummary() {
+        const name = (selectedWeatherPlace && selectedWeatherPlace.name) ? selectedWeatherPlace.name : 'Погода';
+        const parts = [];
+        if (Number.isFinite(latestTempC)) parts.push(latestTempC.toFixed(0) + '°C');
+        if (Number.isFinite(latestWindGustMs)) parts.push(latestWindGustMs.toFixed(1) + ' м/с');
+        weatherMiniSummary.textContent = parts.length ? (name + ' · ' + parts.join(' · ')) : (name + ' · —');
       }
+      alertCollapseBtn.addEventListener('click', function () { applyAlertCollapsed(!alertCollapsed); });
+      weatherCollapseBtn.addEventListener('click', function () { applyWeatherCollapsed(!weatherCollapsed); });
+
+      function syncNetworkPill() {
+        netOfflinePill.classList.toggle('offline', navigator.onLine === false);
+      }
+      window.addEventListener('online', function () { syncNetworkPill(); fetchAlertsLive(); fetchWeatherLive(); });
+      window.addEventListener('offline', syncNetworkPill);
+
+      function renderLockIcon() {
+        lockPixelSvg.innerHTML = uiLocked
+          ? '<rect x="4" y="1" width="4" height="1" fill="currentColor"/><rect x="3" y="2" width="1" height="3" fill="currentColor"/><rect x="8" y="2" width="1" height="3" fill="currentColor"/><rect x="2" y="5" width="8" height="6" fill="currentColor"/><rect x="5" y="7" width="2" height="2" fill="var(--bg-field)"/>'
+          : '<rect x="5" y="1" width="4" height="1" fill="currentColor"/><rect x="9" y="2" width="1" height="2" fill="currentColor"/><rect x="2" y="5" width="8" height="6" fill="currentColor"/><rect x="5" y="7" width="2" height="2" fill="var(--bg-field)"/>';
+      }
+
+      function renderSoundIcon() {
+        if (alertSoundOn) {
+          soundPixelSvg.innerHTML =
+            '<rect x="1" y="4" width="2" height="4" fill="currentColor"/>' +
+            '<rect x="3" y="3" width="1" height="6" fill="currentColor"/>' +
+            '<rect x="4" y="2" width="1" height="8" fill="currentColor"/>' +
+            '<rect x="5" y="1" width="1" height="10" fill="currentColor"/>' +
+            '<rect x="8" y="4" width="1" height="4" fill="currentColor"/>' +
+            '<rect x="10" y="2" width="1" height="8" fill="currentColor"/>';
+          alertSoundLabel.textContent = 'Увімк';
+        } else {
+          soundPixelSvg.innerHTML =
+            '<rect x="1" y="4" width="2" height="4" fill="currentColor"/>' +
+            '<rect x="3" y="3" width="1" height="6" fill="currentColor"/>' +
+            '<rect x="4" y="2" width="1" height="8" fill="currentColor"/>' +
+            '<rect x="5" y="1" width="1" height="10" fill="currentColor"/>' +
+            '<rect x="8" y="4" width="1" height="1" fill="currentColor"/>' +
+            '<rect x="10" y="4" width="1" height="1" fill="currentColor"/>' +
+            '<rect x="9" y="5" width="1" height="2" fill="currentColor"/>' +
+            '<rect x="8" y="7" width="1" height="1" fill="currentColor"/>' +
+            '<rect x="10" y="7" width="1" height="1" fill="currentColor"/>';
+          alertSoundLabel.textContent = 'Вимк';
+        }
+        alertSoundBtn.classList.toggle('is-on', alertSoundOn);
+      }
+
+      function armConfirm(key, btn, idleText, armedText, onConfirm) {
+        if (confirmTimers[key]) {
+          clearTimeout(confirmTimers[key]);
+          delete confirmTimers[key];
+          btn.classList.remove('confirm-armed');
+          btn.textContent = idleText;
+          onConfirm();
+          return;
+        }
+        btn.classList.add('confirm-armed');
+        btn.textContent = armedText;
+        confirmTimers[key] = setTimeout(function () {
+          delete confirmTimers[key];
+          btn.classList.remove('confirm-armed');
+          btn.textContent = idleText;
+        }, 4000);
+      }
+
+      function updateUkraineClock() {
+        uaClockTime.textContent = uaTimeFormatter.format(new Date(Date.now() + ntpOffsetMs));
+        updateAges();
+      }
+
+      function fmtAge(ts) {
+        if (!ts) return '—';
+        const sec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+        if (sec < 60) return sec + ' с тому';
+        return Math.floor(sec / 60) + ' хв тому';
+      }
+
+      function updateAges() {
+        if (lastAlertSuccessTs) {
+          alertUpdatedText.textContent = uaTimeFormatter.format(new Date(lastAlertSuccessTs + ntpOffsetMs)) + ' · ' + fmtAge(lastAlertSuccessTs);
+        }
+        if (lastWeatherSuccessTs && selectedWeatherPlace) {
+          const t = new Date(lastWeatherSuccessTs + ntpOffsetMs).toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Kyiv' });
+          liveUpdatedText.textContent = selectedWeatherPlace.name + ' · ' + t + ' (' + fmtAge(lastWeatherSuccessTs) + ')';
+        }
+      }
+
+      function playAlertBeep() {
+        if (!alertSoundOn) return;
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = ctx.createOscillator(), gain = ctx.createGain();
+          osc.type = 'triangle'; osc.frequency.setValueAtTime(880, ctx.currentTime);
+          gain.gain.setValueAtTime(0.08, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(); osc.stop(ctx.currentTime + 0.46);
+        } catch (e) {}
+      }
+
+      alertSoundBtn.addEventListener('click', function () {
+        alertSoundOn = !alertSoundOn;
+        try { localStorage.setItem(ALERT_SOUND_KEY, alertSoundOn ? '1' : '0'); } catch (e) {}
+        renderSoundIcon();
+        if (alertSoundOn) playAlertBeep();
+      });
+
+      lockBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        uiLocked = !uiLocked;
+        document.body.classList.toggle('ui-locked', uiLocked);
+        lockBtn.classList.toggle('is-locked', uiLocked);
+        renderLockIcon();
+        flashStatus(uiLocked ? 'Керування заблоковано' : 'Керування розблоковано');
+      });
+
+      async function syncUkraineTime() {
+        if (navigator.onLine === false) return;
+        const endpoints = ['https://worldtimeapi.org/api/timezone/Europe/Kyiv', 'https://timeapi.io/api/time/current/zone?timeZone=Europe%2FKyiv'];
+        for (let i = 0; i < endpoints.length; i++) {
+          try {
+            const t0 = Date.now(), txt = await fetchWithTimeout(endpoints[i], 3000), data = JSON.parse(txt);
+            const iso = data.datetime || data.dateTime;
+            if (iso) {
+              const serverMs = Date.parse(iso);
+              if (Number.isFinite(serverMs)) { ntpOffsetMs = serverMs - (t0 + (Date.now() - t0) / 2); updateUkraineClock(); return; }
+            }
+          } catch (e) {}
+        }
+      }
+
+      function flashStatus(text) { subStatusText.textContent = text; clearTimeout(statusFlashTimer); statusFlashTimer = setTimeout(function () { subStatusText.textContent = ''; }, 3000); }
+      function parseNum(raw) { const s = String(raw || '').trim().replace(',', '.').replace(/\s+/g, ''); if (!s || s === '+' || s === '-') return null; const n = Number(s); return Number.isFinite(n) ? n : null; }
+      function formatDuration(sec) { if (!Number.isFinite(sec) || sec <= 0) return '—'; const t = Math.round(sec), h = Math.floor(t/3600), m = Math.floor((t%3600)/60), s = t%60; return h > 0 ? h + ' год ' + String(m).padStart(2,'0') + ' хв' : m + ':' + String(s).padStart(2,'0'); }
       function formatSigned(n, u) { return (n > 0 ? '+' : '') + n.toFixed(1).replace(/\.0$/, '') + (u ? ' ' + u : ''); }
       function setHint(el, t) { el.textContent = t || ''; el.classList.toggle('show', Boolean(t)); }
       function escapeHtml(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+      function degToCompass(deg) { if (!Number.isFinite(deg)) return '—'; const dirs = ['Пн','ПнСх','Сх','ПдСх','Пд','ПдЗх','Зх','ПнЗх']; return dirs[Math.round(deg/45)%8] + ' ' + Math.round(deg) + '°'; }
+      function degToEnvWindDir(deg) { if (!Number.isFinite(deg)) return 'cross'; const d = ((deg%360)+360)%360; if (d>=135&&d<225) return 'head'; if (d>=315||d<45) return 'tail'; return 'cross'; }
 
-      function applyTheme(t) {
-        currentTheme = THEMES.includes(t) ? t : 'slate';
-        document.body.setAttribute('data-theme', currentTheme);
-        themeCycleBtn.textContent = 'Тема: ' + THEME_LABELS[currentTheme];
-        try { localStorage.setItem(THEME_STORAGE_KEY, currentTheme); } catch (e) {}
-        runRelief(false, false);
+      function copyToClipboard(text, msg) {
+        if (!text) { flashStatus('Немає даних для копіювання'); return; }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { flashStatus(msg || 'Скопійовано'); }).catch(function () { flashStatus('Не вдалося скопіювати'); });
+        } else {
+          flashStatus('Буфер обміну недоступний');
+        }
       }
-      themeCycleBtn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        applyTheme(THEMES[(THEMES.indexOf(currentTheme) + 1) % THEMES.length]);
+      copyEnvSummaryBtn.addEventListener('click', function () { copyToClipboard(lastEnvSummaryText, 'Зведення вітру/ваги скопійовано'); });
+      copyReliefSummaryBtn.addEventListener('click', function () { copyToClipboard(lastReliefSummaryText, 'Зведення рельєфу скопійовано'); });
+
+      function loadPresetPlaces() { try { const p = JSON.parse(localStorage.getItem(PRESET_PLACES_KEY) || '[]'); return Array.isArray(p) ? p : []; } catch (e) { return []; } }
+      function savePresetPlaces(arr) { try { localStorage.setItem(PRESET_PLACES_KEY, JSON.stringify(arr.slice(0, MAX_PLACES))); } catch (e) {} }
+      function renderPresetPlaces() {
+        const list = loadPresetPlaces();
+        if (!list.length) { presetPlacesBar.innerHTML = ''; return; }
+        presetPlacesBar.innerHTML = list.map(function (p, i) {
+          const isAct = selectedWeatherPlace && p.name === selectedWeatherPlace.name && p.region === selectedWeatherPlace.region;
+          return '<span class="place-chip ' + (isAct ? 'active' : '') + '" data-pidx="' + i + '">' + escapeHtml(p.name) + '<span class="rm-x" data-prmx="' + i + '">✕</span></span>';
+        }).join('');
+      }
+      savePlaceBtn.addEventListener('click', function () {
+        if (!selectedWeatherPlace || !selectedWeatherPlace.name) return;
+        const list = loadPresetPlaces().filter(function (p) { return !(p.name === selectedWeatherPlace.name && p.region === selectedWeatherPlace.region); });
+        list.unshift({ name: selectedWeatherPlace.name, region: selectedWeatherPlace.region, lat: selectedWeatherPlace.lat, lon: selectedWeatherPlace.lon });
+        savePresetPlaces(list); renderPresetPlaces();
+        flashStatus('НП «' + selectedWeatherPlace.name + '» збережено');
+      });
+      presetPlacesBar.addEventListener('click', function (e) {
+        const rm = e.target.closest('[data-prmx]');
+        if (rm) {
+          const list = loadPresetPlaces(); list.splice(Number(rm.dataset.prmx), 1);
+          savePresetPlaces(list); renderPresetPlaces(); return;
+        }
+        const chip = e.target.closest('[data-pidx]');
+        if (!chip) return;
+        const p = loadPresetPlaces()[Number(chip.dataset.pidx)]; if (!p) return;
+        selectedWeatherPlace = p; weatherRegionSelect.value = WEATHER_REGIONS.some(function (x) { return x.name === p.region; }) ? p.region : weatherRegionSelect.value;
+        weatherSearchInput.value = p.name; updateWindyLink(); updateWeatherMiniSummary();
+        try { localStorage.setItem(WEATHER_PLACE_KEY, JSON.stringify(selectedWeatherPlace)); } catch (e) {}
+        renderPresetPlaces(); fetchWeatherLive();
       });
 
-      function applyNightMode(mode) {
-        if (mode === true) currentNight = 'red';
-        else if (mode === false || mode === '0') currentNight = 'off';
-        else if (mode === '1') currentNight = 'red';
-        else currentNight = NIGHT_MODES.includes(mode) ? mode : 'off';
-
-        document.body.setAttribute('data-night', currentNight);
-        nightBtn.textContent = NIGHT_LABELS[currentNight];
-        nightBtn.classList.toggle('active-red', currentNight === 'red');
-        nightBtn.classList.toggle('active-amber', currentNight === 'amber');
-        try { localStorage.setItem(NIGHT_STORAGE_KEY, currentNight); } catch (e) {}
-        runRelief(false, false);
+      function loadProfiles() { try { const p = JSON.parse(localStorage.getItem(PROFILES_KEY) || '[]'); return Array.isArray(p) ? p : []; } catch (e) { return []; } }
+      function saveProfiles(arr) { try { localStorage.setItem(PROFILES_KEY, JSON.stringify(arr)); } catch (e) {} }
+      function renderProfiles() {
+        const list = loadProfiles();
+        profileSelect.innerHTML = '<option value="">— Обрати профіль борту —</option>' + list.map(function (p, i) {
+          return '<option value="' + i + '">' + escapeHtml(p.name) + ' (' + p.emptyKg + 'кг, ' + p.cruise + 'м/с)</option>';
+        }).join('');
       }
-      nightBtn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        applyNightMode(NIGHT_MODES[(NIGHT_MODES.indexOf(currentNight) + 1) % NIGHT_MODES.length]);
+      profileSaveBtn.addEventListener('click', function () {
+        const emptyVal = parseNum(envEmptyKg.value);
+        const cruiseVal = parseNum(envCruiseMs.value);
+        if (!(emptyVal > 0) || !(cruiseVal > 0)) {
+          flashStatus('Спочатку впиши вагу борта та крейсерську швидкість');
+          return;
+        }
+        const name = (prompt('Назва профілю борту:', 'Борт 1') || '').trim();
+        if (!name) return;
+        const prof = {
+          name: name,
+          emptyKg: emptyVal,
+          cruise: cruiseVal,
+          baseRate: envBaseRate.value.trim(),
+          batt: envBattMah.value.trim()
+        };
+        const list = loadProfiles().filter(function (p) { return p.name !== name; });
+        list.unshift(prof); saveProfiles(list); renderProfiles();
+        flashStatus('Профіль «' + name + '» збережено');
+      });
+      profileSelect.addEventListener('change', function () {
+        if (profileSelect.value === '') return;
+        const p = loadProfiles()[Number(profileSelect.value)]; if (!p) return;
+        envEmptyKg.value = String(p.emptyKg); envCruiseMs.value = String(p.cruise);
+        if (p.baseRate) envBaseRate.value = p.baseRate;
+        if (p.batt) envBattMah.value = p.batt;
+        saveState(); runEnv(false, true);
+        flashStatus('Профіль «' + p.name + '» застосовано');
+      });
+      profileDelBtn.addEventListener('click', function () {
+        if (profileSelect.value === '') return;
+        const list = loadProfiles(); list.splice(Number(profileSelect.value), 1);
+        saveProfiles(list); renderProfiles(); flashStatus('Профіль видалено');
       });
 
+      function updateWindyLink() {
+        const loc = selectedWeatherPlace;
+        if (loc && Number.isFinite(loc.lat) && Number.isFinite(loc.lon)) {
+          const lat = loc.lat.toFixed(3), lon = loc.lon.toFixed(3);
+          windyLink.href = 'https://www.windy.com/' + lat + '/' + lon + '?wind,' + lat + ',' + lon + ',11';
+        } else windyLink.href = 'https://www.windy.com/';
+      }
+
+      function initSelectors() {
+        alertRegionSelect.innerHTML = ALERT_REGIONS.map(function (name) { return '<option value="' + escapeHtml(name) + '">' + escapeHtml(name) + '</option>'; }).join('');
+        weatherRegionSelect.innerHTML = WEATHER_REGIONS.map(function (o) { return '<option value="' + escapeHtml(o.name) + '">' + escapeHtml(o.name) + '</option>'; }).join('');
+        let savedAlertReg = 'Харківська область';
+        try {
+          savedAlertReg = localStorage.getItem(ALERT_REGION_KEY) || 'Харківська область';
+          if (!ALERT_REGIONS.includes(savedAlertReg)) savedAlertReg = 'Харківська область';
+          const sp = JSON.parse(localStorage.getItem(WEATHER_PLACE_KEY) || 'null');
+          if (sp && Number.isFinite(sp.lat) && Number.isFinite(sp.lon)) selectedWeatherPlace = sp;
+          alertSoundOn = localStorage.getItem(ALERT_SOUND_KEY) === '1';
+          alertCollapsed = localStorage.getItem(ALERT_COLLAPSED_KEY) === '1';
+          weatherCollapsed = localStorage.getItem(WEATHER_COLLAPSED_KEY) === '1';
+        } catch (e) {}
+        alertRegionSelect.value = savedAlertReg; activeAlertRegion = alertRegionSelect.value;
+        weatherRegionSelect.value = WEATHER_REGIONS.some(function (o) { return o.name === selectedWeatherPlace.region; }) ? selectedWeatherPlace.region : 'Харківська область';
+        weatherSearchInput.value = selectedWeatherPlace.name || '';
+        updateWindyLink(); updateWeatherMiniSummary(); renderPresetPlaces(); renderProfiles(); renderSoundIcon(); renderLockIcon(); syncNetworkPill();
+        applyAlertCollapsed(alertCollapsed);
+        applyWeatherCollapsed(weatherCollapsed);
+      }
+
+      async function fetchWithTimeout(url, ms) {
+        const ctrl = new AbortController(), timer = setTimeout(function () { ctrl.abort(); }, ms || 3500);
+        try {
+          const resp = await fetch(url, { cache: 'no-store', signal: ctrl.signal });
+          clearTimeout(timer); if (!resp.ok) throw new Error('HTTP ' + resp.status); return await resp.text();
+        } catch (e) { clearTimeout(timer); throw e; }
+      }
+
+      function parseAlertPayload(rawText) {
+        const data = JSON.parse(rawText), obj = (data && typeof data.contents === 'string') ? JSON.parse(data.contents) : data;
+        return (obj && obj.states) ? obj.states : (obj && obj.data && obj.data.states ? obj.data.states : null);
+      }
+
+      function resolveStateEntry(states, region) {
+        if (!states || typeof states !== 'object') return null;
+        if (states[region]) return states[region];
+        const shortName = region.replace(' область', '').replace('м. ', '').trim();
+        if (states[shortName]) return states[shortName];
+        if (region === 'м. Київ') return states['м. Київ'] || states['Київ'] || null;
+        const target = shortName.toLowerCase();
+        const key = Object.keys(states).find(function (k) { const kl = k.toLowerCase(); return kl.includes(target) || target.includes(kl.replace(' область', '')); });
+        return key ? states[key] : null;
+      }
+
+      function renderAlertPill(state, label) {
+        alertPill.classList.remove('is-none', 'is-red', 'is-warn');
+        alertCard.classList.remove('state-none', 'state-red', 'state-warn');
+        const text = label || (state === 'red' ? 'ТРИВОГА' : (state === 'none' ? 'Тривога відсутня' : 'Жовта / немає даних'));
+        if (state === 'red') { alertPill.classList.add('is-red'); alertCard.classList.add('state-red'); alertPillText.textContent = text; }
+        else if (state === 'none') { alertPill.classList.add('is-none'); alertCard.classList.add('state-none'); alertPillText.textContent = text; }
+        else { alertPill.classList.add('is-warn'); alertCard.classList.add('state-warn'); alertPillText.textContent = text; }
+        const shortReg = (alertRegionSelect.value || '').replace(' область', '');
+        alertMiniSummary.textContent = shortReg ? (shortReg + ' · ' + text) : text;
+      }
+
+      function showCachedAlertIfFresh(region) {
+        try {
+          const cached = JSON.parse(localStorage.getItem(ALERT_CACHE_KEY) || 'null');
+          if (cached && cached.region === region && cached.ts) {
+            const ageMin = Math.max(1, Math.round((Date.now() - cached.ts) / 60000));
+            renderAlertPill(cached.uiState || 'warn', (cached.uiLabel || 'Кеш') + ' · ' + ageMin + 'хв');
+            alertMetaText.textContent = region + ' · кеш (перевір Карта ↗)';
+            return true;
+          }
+        } catch (e) {}
+        return false;
+      }
+
+      async function fetchAlertsLive() {
+        if (isFetchingAlerts) return false;
+        const region = alertRegionSelect.value || 'Харківська область';
+        if (navigator.onLine === false) {
+          if (!showCachedAlertIfFresh(region)) renderAlertPill('warn', 'Офлайн');
+          return false;
+        }
+        isFetchingAlerts = true;
+        const base = 'https://ubilling.net.ua/aerialalerts/';
+        const sources = [
+          base,
+          'https://api.allorigins.win/raw?url=' + encodeURIComponent(base),
+          'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(base)
+        ];
+        try {
+          for (let i = 0; i < sources.length; i++) {
+            try {
+              const txt = await fetchWithTimeout(sources[i], 3500), states = parseAlertPayload(txt);
+              if (states) {
+                if (region !== alertRegionSelect.value) return false;
+                const stObj = resolveStateEntry(states, region);
+                const isRed = Boolean(stObj && (stObj.alertnow === true || stObj.status === 'alert' || stObj.active === true));
+                const isYellow = Boolean(stObj && !isRed && (stObj.status === 'yellow' || stObj.status === 'partial' || stObj.drone === true || stObj.threat === 'drone'));
+                const uiState = isRed ? 'red' : (isYellow ? 'warn' : 'none');
+                const uiLabel = isRed ? 'ТРИВОГА' : (isYellow ? 'Загроза БпЛА / жовта' : 'Тривога відсутня');
+                renderAlertPill(uiState, uiLabel);
+                alertMetaText.textContent = region + ' · авто 5 хв';
+                lastAlertSuccessTs = Date.now(); updateAges();
+                if (activeAlertRegion === region && lastAlertState !== null && lastAlertState !== uiState) {
+                  flashStatus(region + ': ' + uiLabel);
+                  if (uiState === 'red') playAlertBeep();
+                }
+                activeAlertRegion = region; lastAlertState = uiState;
+                try { localStorage.setItem(ALERT_CACHE_KEY, JSON.stringify({ region: region, uiState: uiState, uiLabel: uiLabel, ts: lastAlertSuccessTs })); } catch (e) {}
+                return true;
+              }
+            } catch (e) {}
+          }
+          if (!showCachedAlertIfFresh(region)) {
+            renderAlertPill('warn', 'Немає доступу (CORS)');
+            alertMetaText.textContent = region + ' · відкрийте Карта ↗';
+          }
+          return false;
+        } finally { isFetchingAlerts = false; }
+      }
+
+      function normalizeRegionKey(r) { return String(r || '').toLowerCase().replace(/область|місто|м\./g, '').replace(/['’`]/g, '').replace(/\s+/g, ' ').trim(); }
+      function matchesSelectedRegion(itemRegion, itemDisplayName, selectedRegion) {
+        const selKey = normalizeRegionKey(selectedRegion); if (!selKey) return true;
+        if (selKey === 'київ') { const hay = (itemRegion + ' ' + itemDisplayName).toLowerCase(); return hay.includes('київ') && !hay.includes('область'); }
+        const rk = normalizeRegionKey(itemRegion), dk = normalizeRegionKey(itemDisplayName);
+        return rk.includes(selKey) || selKey.includes(rk) || dk.includes(selKey);
+      }
+      async function searchSettlements(query) {
+        const q = String(query || '').trim(), selectedRegion = weatherRegionSelect.value || 'Харківська область', seq = ++searchSeq;
+        if (q.length < 2) { weatherSearchResults.classList.remove('show'); return; }
+        weatherSearchResults.innerHTML = '<div class="search-item">Пошук у «' + escapeHtml(selectedRegion) + '»…</div>';
+        weatherSearchResults.classList.add('show');
+        const searchQuery = selectedRegion === 'м. Київ' ? (q + ', Київ, Україна') : (q + ', ' + selectedRegion + ', Україна');
+        const url = 'https://nominatim.openstreetmap.org/search?q=' + encodeURIComponent(searchQuery) + '&format=json&addressdetails=1&accept-language=uk&countrycodes=ua&limit=25';
+        try {
+          const txt = await fetchWithTimeout(url, 5500); if (seq !== searchSeq) return;
+          const list = JSON.parse(txt); if (!Array.isArray(list)) { weatherSearchResults.innerHTML = '<div class="search-item">Нічого не знайдено</div>'; return; }
+          const mapped = list.map(function (it) {
+            const addr = it.address || {};
+            const name = addr.city || addr.town || addr.village || addr.hamlet || addr.municipality || (it.display_name || '').split(',')[0];
+            return { name: name, region: addr.state || addr.region || addr.city || '', district: addr.county || addr.state_district || '', displayName: it.display_name || '', lat: Number(it.lat), lon: Number(it.lon) };
+          }).filter(function (it) { return it.name && Number.isFinite(it.lat) && Number.isFinite(it.lon) && matchesSelectedRegion(it.region, it.displayName, selectedRegion); });
+          const seen = new Set(), unique = mapped.filter(function (it) { const k = it.name.toLowerCase() + '|' + it.lat.toFixed(2) + '|' + it.lon.toFixed(2); if (seen.has(k)) return false; seen.add(k); return true; });
+          if (!unique.length) { weatherSearchResults.innerHTML = '<div class="search-item">У «' + escapeHtml(selectedRegion) + '» не знайдено</div>'; return; }
+          weatherSearchResults.innerHTML = unique.slice(0, 20).map(function (it, idx) {
+            return '<div class="search-item" data-idx="' + idx + '">' + escapeHtml(it.name) + '<small>' + escapeHtml([it.region, it.district].filter(Boolean).join(' · ') || selectedRegion) + '</small></div>';
+          }).join('');
+          weatherSearchResults._items = unique.slice(0, 20);
+        } catch (e) { if (seq === searchSeq) weatherSearchResults.innerHTML = '<div class="search-item">Помилка пошуку OSM</div>'; }
+      }
+
+      weatherSearchInput.addEventListener('input', function () { clearTimeout(searchDebounce); searchDebounce = setTimeout(function () { searchSettlements(weatherSearchInput.value); }, 280); });
+      weatherSearchInput.addEventListener('focus', function () { if (weatherSearchInput.value.trim().length >= 2) searchSettlements(weatherSearchInput.value); });
+      weatherSearchResults.addEventListener('click', function (e) {
+        const el = e.target.closest('.search-item[data-idx]'); if (!el || !weatherSearchResults._items) return;
+        const it = weatherSearchResults._items[Number(el.dataset.idx)];
+        selectedWeatherPlace = { name: it.name, region: weatherRegionSelect.value, lat: it.lat, lon: it.lon };
+        weatherSearchInput.value = it.name; weatherSearchResults.classList.remove('show');
+        updateWindyLink(); updateWeatherMiniSummary(); renderPresetPlaces();
+        try { localStorage.setItem(WEATHER_PLACE_KEY, JSON.stringify(selectedWeatherPlace)); } catch (e) {}
+        fetchWeatherLive();
+      });
+      document.addEventListener('click', function (e) { if (!e.target.closest('.search-wrap')) weatherSearchResults.classList.remove('show'); });
+      weatherRegionSelect.addEventListener('change', function () {
+        const o = WEATHER_REGIONS.find(function (x) { return x.name === weatherRegionSelect.value; }); if (!o) return;
+        selectedWeatherPlace = { name: o.name.replace(' область', ''), region: o.name, lat: o.lat, lon: o.lon };
+        weatherSearchInput.value = selectedWeatherPlace.name; updateWindyLink(); updateWeatherMiniSummary(); renderPresetPlaces();
+        try { localStorage.setItem(WEATHER_PLACE_KEY, JSON.stringify(selectedWeatherPlace)); } catch (e) {}
+        fetchWeatherLive();
+        if (weatherSearchInput.value.trim().length >= 2) searchSettlements(weatherSearchInput.value);
+      });
+      alertRegionSelect.addEventListener('change', function () {
+        activeAlertRegion = alertRegionSelect.value; lastAlertState = null; renderAlertPill('warn', 'Перевірка…');
+        try { localStorage.setItem(ALERT_REGION_KEY, activeAlertRegion); } catch (e) {}
+        fetchAlertsLive();
+      });
+      alertRefreshBtn.addEventListener('click', fetchAlertsLive);
+      weatherRefreshBtn.addEventListener('click', fetchWeatherLive);
+
+      async function fetchWeatherLive() {
+        const loc = selectedWeatherPlace; if (!loc || !Number.isFinite(loc.lat) || !Number.isFinite(loc.lon)) return false;
+        if (navigator.onLine === false) { liveUpdatedText.textContent = loc.name + ' · офлайн'; return false; }
+        const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + loc.lat + '&longitude=' + loc.lon + '&current=temperature_2m,relative_humidity_2m,precipitation,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m&wind_speed_unit=ms&timezone=Europe%2FKyiv';
+        try {
+          const data = JSON.parse(await fetchWithTimeout(url, 6000)), c = data.current || {};
+          latestTempC = Number.isFinite(c.temperature_2m) ? c.temperature_2m : null;
+          wTemp.textContent = latestTempC !== null ? latestTempC.toFixed(1) + ' °C' : '—';
+          wWind.textContent = Number.isFinite(c.wind_speed_10m) ? c.wind_speed_10m.toFixed(1) + ' м/с' : '—';
+          wGust.textContent = Number.isFinite(c.wind_gusts_10m) ? c.wind_gusts_10m.toFixed(1) + ' м/с' : '—';
+          wDir.textContent = degToCompass(c.wind_direction_10m);
+          wPress.textContent = Number.isFinite(c.pressure_msl) ? Math.round(c.pressure_msl) + ' гПа' : '—';
+          wHum.textContent = Number.isFinite(c.relative_humidity_2m) ? Math.round(c.relative_humidity_2m) + '%' : '—';
+          wCloud.textContent = Number.isFinite(c.cloud_cover) ? Math.round(c.cloud_cover) + '%' : '—';
+          wPrecip.textContent = Number.isFinite(c.precipitation) ? c.precipitation.toFixed(1) + ' мм' : '—';
+          latestPressureHpa = Number.isFinite(c.pressure_msl) ? c.pressure_msl : null;
+          const eff = Number.isFinite(c.wind_gusts_10m) ? c.wind_gusts_10m : (Number.isFinite(c.wind_speed_10m) ? c.wind_speed_10m : null);
+          latestWindGustMs = eff; latestWindDegFrom = Number.isFinite(c.wind_direction_10m) ? c.wind_direction_10m : null;
+          if (eff !== null) envWindMs.value = eff.toFixed(1);
+          if (!userLockedWindDir && latestWindDegFrom !== null) envWindDirThere.value = degToEnvWindDir(latestWindDegFrom);
+          lastWeatherSuccessTs = Date.now(); updateAges(); updateWeatherMiniSummary();
+          saveState(); runEnv(false, false);
+          return true;
+        } catch (e) { liveUpdatedText.textContent = 'Погода: помилка запиту · авто 5 хв'; return false; }
+      }
+
+      applyWindBtn.addEventListener('click', function () {
+        if (latestWindGustMs === null) { flashStatus('Немає даних про вітер'); return; }
+        envWindMs.value = latestWindGustMs.toFixed(1); switchMode('env'); saveState(); runEnv(false, true);
+        flashStatus('Пориви ' + latestWindGustMs.toFixed(1) + ' м/с підставлено');
+      });
+      envWindDirThere.addEventListener('change', function () { userLockedWindDir = true; });
+      usePressureCorr.addEventListener('change', function () { runEnv(false, false); });
+      useReliefCorr.addEventListener('change', function () { runEnv(false, false); });
+
+      function applyTheme(t) { currentTheme = THEMES.includes(t) ? t : 'slate'; document.body.setAttribute('data-theme', currentTheme); themeCycleBtn.textContent = THEME_LABELS[currentTheme]; try { localStorage.setItem(THEME_STORAGE_KEY, currentTheme); } catch (e) {} runRelief(false, false); }
+      themeCycleBtn.addEventListener('click', function (e) { e.stopPropagation(); applyTheme(THEMES[(THEMES.indexOf(currentTheme) + 1) % THEMES.length]); });
+      function applyNightMode(mode) { currentNight = NIGHT_MODES.includes(mode) ? mode : 'off'; document.body.setAttribute('data-night', currentNight); nightBtn.textContent = NIGHT_LABELS[currentNight]; nightBtn.classList.toggle('active-red', currentNight === 'red'); nightBtn.classList.toggle('active-amber', currentNight === 'amber'); try { localStorage.setItem(NIGHT_STORAGE_KEY, currentNight); } catch (e) {} runRelief(false, false); }
+      nightBtn.addEventListener('click', function (e) { e.stopPropagation(); applyNightMode(NIGHT_MODES[(NIGHT_MODES.indexOf(currentNight) + 1) % NIGHT_MODES.length]); });
+
+      function writeBundleMirror() {
+        try {
+          const bundle = {
+            theme: currentTheme, night: currentNight, alertRegion: alertRegionSelect.value,
+            weatherPlace: selectedWeatherPlace, lastRateMahKm: lastRateMahKm,
+            presetPlaces: loadPresetPlaces(), profiles: loadProfiles(), notes: notesArea.value,
+            alertCollapsed: alertCollapsed, weatherCollapsed: weatherCollapsed
+          };
+          localStorage.setItem(STORAGE_BUNDLE_KEY, JSON.stringify(bundle));
+        } catch (e) {}
+      }
       function saveState() {
         const fields = {}; FIELD_IDS.forEach(function (id) { const el = document.getElementById(id); if (el) fields[id] = el.value; });
         try { localStorage.setItem(STATE_STORAGE_KEY, JSON.stringify({ mode: activeMode, fields: fields })); } catch (e) {}
+        writeBundleMirror();
       }
-      function loadState() {
-        try {
-          const st = JSON.parse(localStorage.getItem(STATE_STORAGE_KEY) || 'null');
-          if (st && st.fields) FIELD_IDS.forEach(function (id) { const el = document.getElementById(id); if (el && id in st.fields) el.value = st.fields[id]; });
-          if (st && st.mode) activeMode = st.mode;
-        } catch (e) {}
-      }
-      function syncLastRatePill() {
-        if (lastRateMahKm !== null) { lastRatePill.textContent = 'Останній розхід: ' + lastRateMahKm.toFixed(1) + ' mAh/км'; lastRatePill.classList.add('show'); }
-        else lastRatePill.classList.remove('show');
-      }
-      function setLastRate(r) { if (r > 0) { lastRateMahKm = r; try { localStorage.setItem(LAST_RATE_KEY, String(r)); } catch (e) {} syncLastRatePill(); } }
-
+      function loadState() { try { const st = JSON.parse(localStorage.getItem(STATE_STORAGE_KEY) || 'null'); if (st && st.fields) FIELD_IDS.forEach(function (id) { const el = document.getElementById(id); if (el && id in st.fields) el.value = st.fields[id]; }); if (st && st.mode) activeMode = st.mode; } catch (e) {} }
+      function syncLastRatePill() { if (lastRateMahKm !== null) { lastRatePill.textContent = 'Останній розхід: ' + lastRateMahKm.toFixed(1) + ' mAh/км'; lastRatePill.classList.add('show'); } else lastRatePill.classList.remove('show'); }
+      function setLastRate(r) { if (r > 0) { lastRateMahKm = r; try { localStorage.setItem(LAST_RATE_KEY, String(r)); } catch (e) {} syncLastRatePill(); writeBundleMirror(); } }
       function loadHistory() { try { const p = JSON.parse(localStorage.getItem(HISTORY_STORAGE_KEY) || '[]'); return Array.isArray(p) ? p : []; } catch (e) { return []; } }
       function saveHistory(items) { try { localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(items.slice(0, MAX_HISTORY))); } catch (e) {} }
+      function getContextTags() {
+        const parts = [];
+        if (alertRegionSelect.value) parts.push(alertRegionSelect.value.replace(' область', ' обл.'));
+        if (latestWindGustMs !== null) parts.push('пориви ' + latestWindGustMs.toFixed(1) + ' м/с');
+        const hSea = parseNum(relHomeSeaM.value), tSea = parseNum(relTargetSeaM.value);
+        if (hSea !== null && tSea !== null) parts.push('Δh ' + formatSigned(tSea - hSea, 'м'));
+        return parts.join(' · ');
+      }
       function addHistory(tab, summary, force) {
         if (!force && lastLoggedByTab[tab] === summary) return;
         lastLoggedByTab[tab] = summary;
-        const now = new Date();
-        const ts = now.toLocaleDateString('uk-UA',{day:'2-digit',month:'2-digit'}) + ' ' + now.toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
-        const items = loadHistory(); items.unshift({ ts: ts, tab: tab, summary: summary }); saveHistory(items); renderHistory();
+        const now = new Date(Date.now() + ntpOffsetMs), ts = now.toLocaleDateString('uk-UA',{day:'2-digit',month:'2-digit',timeZone:'Europe/Kyiv'}) + ' ' + now.toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'Europe/Kyiv'});
+        const items = loadHistory(); items.unshift({ ts: ts, tab: tab, summary: summary, tags: getContextTags() }); saveHistory(items); renderHistory();
         if (!force) flashStatus('Автозапис: ' + tab);
       }
       function scheduleAutoLog(tab, summary) { clearTimeout(autoLogTimers[tab]); autoLogTimers[tab] = setTimeout(function () { addHistory(tab, summary, false); }, AUTO_LOG_DELAY_MS); }
       function renderHistory() {
-        const items = loadHistory();
-        historyTabLabel.textContent = 'Історія розрахунків (' + items.length + ')';
+        const items = loadHistory(); historyTabLabel.textContent = 'Історія розрахунків (' + items.length + ')';
         if (!items.length) { historyList.innerHTML = '<div class="muted">Історія поки порожня.</div>'; return; }
         historyList.innerHTML = items.map(function (it, i) {
-          return '<div class="history-item"><div class="history-meta"><span>' + escapeHtml(it.tab) + '</span><span class="history-meta-right"><span>' + escapeHtml(it.ts) + '</span><button type="button" class="history-del-btn" data-del-idx="' + i + '">✕</button></span></div><div>' + escapeHtml(it.summary) + '</div></div>';
+          const tags = it.tags ? '<div class="history-tags">' + escapeHtml(it.tags) + '</div>' : '';
+          return '<div class="history-item"><div class="history-meta"><span>' + escapeHtml(it.tab) + '</span><span class="history-meta-right"><span>' + escapeHtml(it.ts) + '</span><button type="button" class="history-del-btn" data-del-idx="' + i + '">✕</button></span></div><div>' + escapeHtml(it.summary) + '</div>' + tags + '</div>';
         }).join('');
       }
-      historyList.addEventListener('click', function (e) {
-        const btn = e.target.closest('[data-del-idx]'); if (!btn) return;
-        const items = loadHistory(); items.splice(Number(btn.dataset.delIdx), 1); saveHistory(items); renderHistory();
+      historyList.addEventListener('click', function (e) { const btn = e.target.closest('[data-del-idx]'); if (!btn) return; const items = loadHistory(); items.splice(Number(btn.dataset.delIdx), 1); saveHistory(items); renderHistory(); });
+
+      backupExportBtn.addEventListener('click', function () {
+        const payload = {
+          app: 'kylym', version: 2, exportedAt: new Date().toISOString(),
+          notes: notesArea.value,
+          history: loadHistory(),
+          lastRateMahKm: lastRateMahKm,
+          presetPlaces: loadPresetPlaces(),
+          profiles: loadProfiles(),
+          alertRegion: alertRegionSelect.value,
+          weatherPlace: selectedWeatherPlace,
+          theme: currentTheme, night: currentNight,
+          alertCollapsed: alertCollapsed, weatherCollapsed: weatherCollapsed,
+          state: JSON.parse(localStorage.getItem(STATE_STORAGE_KEY) || 'null')
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+        a.download = 'kylym-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+        a.click(); URL.revokeObjectURL(a.href);
+        flashStatus('Резервну копію збережено');
+      });
+      backupImportBtn.addEventListener('click', function () { backupFileInput.click(); });
+      backupFileInput.addEventListener('change', function () {
+        const file = backupFileInput.files && backupFileInput.files[0]; if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function () {
+          try {
+            const p = JSON.parse(String(reader.result || '{}'));
+            if (p.app !== 'kylym') throw new Error('bad');
+            if (typeof p.notes === 'string') { notesArea.value = p.notes; localStorage.setItem(NOTES_STORAGE_KEY, p.notes); }
+            if (Array.isArray(p.history)) { saveHistory(p.history); renderHistory(); }
+            if (p.lastRateMahKm > 0) setLastRate(p.lastRateMahKm);
+            if (Array.isArray(p.presetPlaces)) { savePresetPlaces(p.presetPlaces); renderPresetPlaces(); }
+            if (Array.isArray(p.profiles)) { saveProfiles(p.profiles); renderProfiles(); }
+            if (p.alertRegion && ALERT_REGIONS.includes(p.alertRegion)) { alertRegionSelect.value = p.alertRegion; localStorage.setItem(ALERT_REGION_KEY, p.alertRegion); }
+            if (p.weatherPlace && Number.isFinite(p.weatherPlace.lat)) { selectedWeatherPlace = p.weatherPlace; weatherSearchInput.value = p.weatherPlace.name || ''; localStorage.setItem(WEATHER_PLACE_KEY, JSON.stringify(p.weatherPlace)); updateWindyLink(); updateWeatherMiniSummary(); }
+            if (p.theme) applyTheme(p.theme);
+            if (p.night) applyNightMode(p.night);
+            if (typeof p.alertCollapsed === 'boolean') applyAlertCollapsed(p.alertCollapsed);
+            if (typeof p.weatherCollapsed === 'boolean') applyWeatherCollapsed(p.weatherCollapsed);
+            if (p.state) { localStorage.setItem(STATE_STORAGE_KEY, JSON.stringify(p.state)); loadState(); }
+            runAll(false, false); flashStatus('Резервну копію відновлено');
+          } catch (e) { flashStatus('Помилка файлу копії'); }
+          backupFileInput.value = '';
+        };
+        reader.readAsText(file);
       });
 
       const tabs = { loop:tabLoop, steps:tabSteps, target:tabTarget, relief:tabRelief, env:tabEnv, history:tabHistory, notes:tabNotes };
@@ -791,30 +1239,22 @@
       function switchMode(mode) {
         activeMode = tabs[mode] ? mode : 'loop';
         Object.keys(tabs).forEach(function (k) { tabs[k].classList.toggle('active', k === activeMode); modes[k].style.display = k === activeMode ? 'block' : 'none'; });
-        tabBrand.classList.toggle('is-home', activeMode === 'loop');
         mainPanel.classList.toggle('is-aux', activeMode === 'history' || activeMode === 'notes');
         mainPanel.classList.toggle('is-notes', activeMode === 'notes');
         if (activeMode === 'history') renderHistory();
         saveState();
       }
-      tabBrand.addEventListener('click', function () { switchMode('loop'); });
+      tabBrand.addEventListener('click', function () { if (!uiLocked) switchMode('loop'); });
       Object.keys(tabs).forEach(function (k) { tabs[k].addEventListener('click', function () { switchMode(k); }); });
 
-      function syncSignButtons() {
-        document.querySelectorAll('.sign-toggle').forEach(function (b) {
-          const el = document.getElementById(b.dataset.signTarget); if (!el) return;
-          const v = el.value.trim();
-          b.classList.toggle('is-plus', v.startsWith('+')); b.classList.toggle('is-minus', v.startsWith('-'));
-          b.textContent = v.startsWith('-') ? '−' : (v.startsWith('+') ? '+' : '±');
-        });
-      }
+      function syncSignButtons() { document.querySelectorAll('.sign-toggle').forEach(function (b) { const el = document.getElementById(b.dataset.signTarget); if (!el) return; const v = el.value.trim(); b.classList.toggle('is-plus', v.startsWith('+')); b.classList.toggle('is-minus', v.startsWith('-')); b.textContent = v.startsWith('-') ? '−' : (v.startsWith('+') ? '+' : '±'); }); }
       function syncPresetButtons(v) { preset90.classList.toggle('active', v === 90000); preset118.classList.toggle('active', v === 118000); }
 
       function runLoop(rec, auto) {
         const b = parseNum(loopBatt.value), km = parseNum(loopKm.value);
-        setHint(loopHint, (b > 0 && !(km > 0)) ? 'Впиши загальний маршрут в круг (км).' : (!(b > 0) && km > 0) ? 'Обери або впиши батку (mAh).' : '');
-        if (!(b > 0) || !(km > 0)) { loopResult.classList.add('muted'); loopResult.textContent = 'Авторозрахунок і автозапис в історію активні. Маршрут і батка діляться на 2.'; return; }
-        const rate = (b / 2) / (km / 2); setLastRate(rate);
+        setHint(loopHint, (b > 0 && !(km > 0)) ? 'Впиши маршрут (км).' : (!(b > 0) && km > 0) ? 'Обери батку (mAh).' : '');
+        if (!(b > 0) || !(km > 0)) { loopResult.classList.add('muted'); loopResult.textContent = 'Авторозрахунок і автозапис в історію активні.'; return; }
+        const rate = b / km; setLastRate(rate);
         loopResult.classList.remove('muted');
         loopResult.innerHTML = '<div class="hero-metric"><span class="hero-value">' + rate.toFixed(1) + ' mAh/км</span><span class="status-badge risk-ok">ОК</span></div><div>Батка / 2: <b>' + (b/2).toFixed(0) + ' mAh</b> · Плече: <b>' + (km/2).toFixed(2) + ' км</b></div>';
         const s = km + ' км, ' + b + ' mAh → ' + rate.toFixed(2) + ' mAh/км';
@@ -826,19 +1266,18 @@
       loopResetBtn.addEventListener('click', function () { loopBatt.value = loopKm.value = ''; syncPresetButtons(null); saveState(); runLoop(false, false); });
 
       function runSteps(rec, auto) {
-        const v = [d1Input,m1Input,d2Input,m2Input].map(function (i) { return parseNum(i.value); });
+        const v = [d1Input, m1Input, d2Input, m2Input].map(function (i) { return parseNum(i.value); });
         const f = v.filter(function (x) { return x !== null; }).length;
         setHint(stepsHint, f > 0 && f < 4 ? 'Заповни всі 4 поля.' : '');
         if (f < 4) { result.classList.add('muted'); result.textContent = 'Авторозрахунок і автозапис активні.'; return; }
-        const dd = Math.abs(v[2]-v[0]), dm = Math.abs(v[3]-v[1]);
-        if (!dd) { setHint(stepsHint, 'Дистанції однакові.'); return; }
-        const rate = (dm / dd) * 1000; setLastRate(rate);
+        const dd = Math.abs(v[2] - v[0]), dm = Math.abs(v[3] - v[1]);
+        if (!dd) { setHint(stepsHint, 'Дистанції не мають бути однаковими.'); return; }
+        const ratePerKm = (dm / dd) * 1000; setLastRate(ratePerKm);
         result.classList.remove('muted');
-        result.innerHTML = '<div class="hero-metric"><span class="hero-value">' + rate.toFixed(1) + ' mAh/км</span><span class="status-badge risk-ok">Δ ' + dd + ' м</span></div><div>Колонка D: <b>' + (dd === 2000 ? rate/2 : rate).toFixed(2) + '</b></div>';
-        const s = 'Δd ' + dd + ' м, ΔmAh ' + dm + ' → ' + rate.toFixed(2) + ' mAh/км';
+        result.innerHTML = '<div class="hero-metric"><span class="hero-value">' + ratePerKm.toFixed(1) + ' mAh/км</span><span class="status-badge risk-ok">На 1 км</span></div><div>Різниця дистанції (Δ): <b>' + dd.toFixed(0) + ' м</b> · Різниця витрати: <b>' + dm.toFixed(0) + ' mAh</b></div>';
+        const s = 'Δd ' + dd.toFixed(0) + ' м, ΔmAh ' + dm.toFixed(0) + ' → ' + ratePerKm.toFixed(2) + ' mAh/км';
         if (rec) addHistory('mAh', s, true); else if (auto) scheduleAutoLog('mAh', s);
       }
-      fillExampleBtn.addEventListener('click', function () { d1Input.value='12500'; m1Input.value='18564'; d2Input.value='10500'; m2Input.value='13255'; saveState(); runSteps(true, false); });
       calcStepsBtn.addEventListener('click', function () { runSteps(true, false); });
       resetBtn.addEventListener('click', function () { d1Input.value=m1Input.value=d2Input.value=m2Input.value=''; saveState(); runSteps(false, false); });
 
@@ -852,18 +1291,9 @@
         if (rem >= 0) {
           const total = spent + rem * rate;
           let badge = '<span class="status-badge risk-ok">ОК</span>', extra = '';
-          if (batt > 0) {
-            const left = batt - total, pct = (total / batt) * 100, cls = left < 0 ? 'risk-high' : (pct > 85 ? 'risk-warn' : 'risk-ok');
-            badge = '<span class="status-badge ' + cls + '">' + (left < 0 ? 'Не вистачить' : (pct > 85 ? 'Впритул' : 'ОК')) + '</span>';
-            extra = '<div>Батка: <b>' + pct.toFixed(1) + '%</b> · Залишок: <b class="' + cls + '">' + (left >= 0 ? '+' : '') + left.toFixed(0) + ' mAh</b></div>';
-          }
+          if (batt > 0) { const left = batt - total, pct = (total / batt) * 100, cls = left < 0 ? 'risk-high' : (pct > 85 ? 'risk-warn' : 'risk-ok'); badge = '<span class="status-badge ' + cls + '">' + (left < 0 ? 'Не вистачить' : (pct > 85 ? 'Впритул' : 'ОК')) + '</span>'; extra = '<div>Батка: <b>' + pct.toFixed(1) + '%</b> · Залишок: <b class="' + cls + '">' + (left >= 0 ? '+' : '') + left.toFixed(0) + ' mAh</b></div>'; }
           targetResult.innerHTML = '<div class="hero-metric"><span class="hero-value">' + total.toFixed(0) + ' mAh</span>' + badge + '</div>' + extra;
           const s = rem.toFixed(2) + ' км × ' + rate.toFixed(2) + ' → ' + total.toFixed(0) + ' mAh';
-          if (rec) addHistory('Ціль', s, true); else if (auto) scheduleAutoLog('Ціль', s);
-        } else if (batt > 0) {
-          const maxKm = Math.max(0, batt - spent) / rate;
-          targetResult.innerHTML = '<div class="hero-metric"><span class="hero-value">' + maxKm.toFixed(2) + ' км</span><span class="status-badge risk-ok">Запас</span></div>';
-          const s = (batt - spent).toFixed(0) + ' mAh → ' + maxKm.toFixed(2) + ' км';
           if (rec) addHistory('Ціль', s, true); else if (auto) scheduleAutoLog('Ціль', s);
         }
       }
@@ -873,122 +1303,153 @@
       function renderReliefChart(hSea, tSea, delta, act, distKm) {
         reliefChartWrap.style.display = 'block';
         const isRed = currentNight === 'red', isAmber = currentNight === 'amber';
-        const colGrid = isRed ? '#3b1010' : (isAmber ? '#42290c' : '#334155');
-        const colText = isRed ? '#a86262' : (isAmber ? '#b5894c' : '#8c9bb3');
-        const colTer = isRed ? '#ef4444' : (isAmber ? '#f97316' : '#f87171');
-        const colTgt = isRed ? '#fca5a5' : (isAmber ? '#fbbf24' : '#60a5fa');
-        const colAct = isRed ? '#fda4af' : (isAmber ? '#fcd34d' : '#4ade80');
-        reliefChartLegend.textContent = 'Зліт = 0 м';
+        const colGrid = isRed ? '#3b1010' : (isAmber ? '#42290c' : '#334155'), colText = isRed ? '#a86262' : (isAmber ? '#b5894c' : '#8c9bb3');
+        const colTer = isRed ? '#ef4444' : (isAmber ? '#f97316' : '#f87171'), colTgt = isRed ? '#fca5a5' : (isAmber ? '#fbbf24' : '#60a5fa'), colAct = isRed ? '#fda4af' : (isAmber ? '#fcd34d' : '#4ade80');
         let cards = '<div class="relief-brief-card"><span class="relief-brief-k">Треба на борті</span><span class="relief-brief-v">' + formatSigned(delta,'м') + '</span><span class="relief-brief-sub">море ' + tSea.toFixed(0) + ' м</span></div>';
         if (act !== null) cards += '<div class="relief-brief-card"><span class="relief-brief-k">Моя висота</span><span class="relief-brief-v">' + formatSigned(act,'м') + '</span><span class="relief-brief-sub">від цілі ' + formatSigned(act-delta,'м') + '</span></div>';
         reliefBriefGrid.innerHTML = cards;
         reliefLegend.innerHTML = '<span><i class="lg-swatch" style="background:' + colAct + '"></i> Борт</span><span><i class="lg-swatch" style="background:' + colTer + '"></i> Рельєф</span><span><i class="lg-swatch" style="background:' + colTgt + '"></i> Ціль</span>';
-        const vals = [0, delta].concat(act !== null ? [act] : []);
-        const minY = Math.min.apply(null,vals)-20, maxY = Math.max.apply(null,vals)+25, rng = Math.max(30,maxY-minY);
-        const padL=48,padR=54,padT=18,padB=30,W=380-padL-padR,H=185-padT-padB;
-        const mapY = function(v){return padT+H-((v-minY)/rng)*H;};
+        const vals = [0, delta].concat(act !== null ? [act] : []), minY = Math.min.apply(null,vals)-20, maxY = Math.max.apply(null,vals)+25, rng = Math.max(30,maxY-minY);
+        const padL=48,padR=54,padT=18,padB=30,W=380-padL-padR,H=185-padT-padB, mapY = function(v){return padT+H-((v-minY)/rng)*H;};
         const x0=padL,x1=padL+W,y0=mapY(0),y1=mapY(delta),mid=(x0+x1)/2;
         const actLine = act !== null ? '<line x1="'+x0+'" y1="'+mapY(act)+'" x2="'+x1+'" y2="'+mapY(act)+'" stroke="'+colAct+'" stroke-width="2.2" stroke-dasharray="4,3"/>' : '';
-        reliefChartSvg.innerHTML =
-          '<line x1="'+x0+'" y1="'+y0+'" x2="'+x1+'" y2="'+y0+'" stroke="'+colGrid+'" stroke-dasharray="3,3"/>'+
-          '<path d="M'+x0+','+y0+' C'+(mid-20)+','+y0+' '+(mid+20)+','+y1+' '+x1+','+y1+' L'+x1+','+(padT+H)+' L'+x0+','+(padT+H)+' Z" fill="'+colTer+'" fill-opacity="0.16"/>'+
-          '<path d="M'+x0+','+y0+' C'+(mid-20)+','+y0+' '+(mid+20)+','+y1+' '+x1+','+y1+'" fill="none" stroke="'+colTer+'" stroke-width="2.2"/>'+
-          '<line x1="'+x0+'" y1="'+y1+'" x2="'+x1+'" y2="'+y1+'" stroke="'+colTgt+'" stroke-width="2" stroke-dasharray="5,3"/>'+actLine+
-          '<text x="'+(x1+5)+'" y="'+(y1+3)+'" font-size="9" font-weight="700" fill="'+colTgt+'">'+formatSigned(delta,'м')+'</text>'+
-          '<text x="'+x0+'" y="'+(padT+H+14)+'" font-size="9" fill="'+colText+'">Зліт 0м</text>'+
-          '<text x="'+x1+'" y="'+(padT+H+14)+'" text-anchor="end" font-size="9" fill="'+colText+'">'+(distKm>0?distKm.toFixed(1)+' км':'Ціль')+'</text>';
+        reliefChartSvg.innerHTML = '<line x1="'+x0+'" y1="'+y0+'" x2="'+x1+'" y2="'+y0+'" stroke="'+colGrid+'" stroke-dasharray="3,3"/><path d="M'+x0+','+y0+' C'+(mid-20)+','+y0+' '+(mid+20)+','+y1+' '+x1+','+y1+' L'+x1+','+(padT+H)+' L'+x0+','+(padT+H)+' Z" fill="'+colTer+'" fill-opacity="0.16"/><path d="M'+x0+','+y0+' C'+(mid-20)+','+y0+' '+(mid+20)+','+y1+' '+x1+','+y1+'" fill="none" stroke="'+colTer+'" stroke-width="2.2"/><line x1="'+x0+'" y1="'+y1+'" x2="'+x1+'" y2="'+y1+'" stroke="'+colTgt+'" stroke-width="2" stroke-dasharray="5,3"/>'+actLine+'<text x="'+(x1+5)+'" y="'+(y1+3)+'" font-size="9" font-weight="700" fill="'+colTgt+'">'+formatSigned(delta,'м')+'</text><text x="'+x0+'" y="'+(padT+H+14)+'" font-size="9" fill="'+colText+'">Зліт 0м</text><text x="'+x1+'" y="'+(padT+H+14)+'" text-anchor="end" font-size="9" fill="'+colText+'">'+(distKm>0?distKm.toFixed(1)+' км':'Ціль')+'</text>';
       }
       function runRelief(rec, auto) {
         const hSea = parseNum(relHomeSeaM.value), tSea = parseNum(relTargetSeaM.value);
-        if (hSea === null || tSea === null) { reliefResult.classList.add('muted'); reliefResult.textContent = 'Вкажи висоту точки зльоту та цілі над морем (м).'; reliefChartWrap.style.display = 'none'; return; }
+        if (hSea === null || tSea === null) { reliefResult.classList.add('muted'); reliefResult.textContent = 'Вкажи висоту точки зльоту та цілі над морем (м).'; reliefChartWrap.style.display = 'none'; lastReliefSummaryText = ''; return; }
         const delta = tSea - hSea, act = parseNum(relStartAltM.value), distKm = parseNum(relDistKm.value);
         let cls = 'risk-ok', label = 'Ціль Δ';
         if (act !== null) { const d = act - delta; cls = d < -15 ? 'risk-high' : (Math.abs(d) > 15 ? 'risk-warn' : 'risk-ok'); label = d < -15 ? 'Нижче' : (Math.abs(d) > 15 ? 'Відхилення' : 'ОК'); }
         reliefResult.classList.remove('muted');
         reliefResult.innerHTML = '<div class="hero-metric"><span class="hero-value ' + cls + '" style="font-size:19px;">На борті: ' + formatSigned(delta,'м') + '</span><span class="status-badge ' + cls + '">' + label + '</span></div>';
         renderReliefChart(hSea, tSea, delta, act, distKm);
-        const s = 'Δ ' + formatSigned(delta,'м') + ' → море ' + tSea.toFixed(0) + ' м';
-        if (rec) addHistory('Рельєф', s, true); else if (auto) scheduleAutoLog('Рельєф', s);
+        const s = 'Δ ' + formatSigned(delta,'м') + ' → море ' + tSea.toFixed(0) + ' м' + (distKm > 0 ? ' (' + distKm.toFixed(1) + ' км)' : '');
+        lastReliefSummaryText = 'Килим · Рельєф: ' + s;
+        if (rec) addHistory('Рельєф', s, true); else if (auto && distKm > 0) scheduleAutoLog('Рельєф', s);
       }
       reliefCalcBtn.addEventListener('click', function () { runRelief(true, false); });
       reliefResetBtn.addEventListener('click', function () { relHomeSeaM.value=relTargetSeaM.value=relStartAltM.value=relDistKm.value=''; syncSignButtons(); saveState(); runRelief(false, false); });
 
       function syncCompass(cruise, wind, dT, dB) {
-        const angles = { head:180, tail:0, cross:90, loop:135 };
-        const names = { head:'Зустрічний', tail:'Попутній', cross:'Боковий', loop:'Круговий' };
-        windArrowGroup.setAttribute('transform', 'rotate(' + (angles[dT] || 90) + ' 40 40)');
-        windCompassText.innerHTML = '<div>Крейсер: <b>' + cruise.toFixed(0) + ' м/с</b> · Вітер: <b>' + wind.toFixed(1) + ' м/с</b></div><div>Туди: <b>' + names[dT] + '</b> · Назад: <b>' + names[dB] + '</b></div>';
+        const angles = { head:180, tail:0, cross:90, loop:135 }, names = { head:'Зустрічний', tail:'Попутній', cross:'Боковий', loop:'Круговий' };
+        let rot = angles[dT] || 90, vecHtml = 'Вектор: <b>' + names[dT] + '</b>';
+        if (latestWindDegFrom !== null) {
+          const blowingTo = (latestWindDegFrom + 180) % 360;
+          rot = blowingTo;
+          const relRad = ((latestWindDegFrom - 180) * Math.PI) / 180;
+          const along = wind * Math.cos(relRad), cross = Math.abs(wind * Math.sin(relRad));
+          const alongLabel = along >= 0 ? ('зустріч ' + along.toFixed(1)) : ('попут ' + Math.abs(along).toFixed(1));
+          vecHtml = 'Вектор: <b>' + alongLabel + ' м/с</b> · бічний <b>' + cross.toFixed(1) + ' м/с</b> (' + degToCompass(latestWindDegFrom) + ' → ' + degToCompass(blowingTo) + ')';
+        }
+        windArrowGroup.setAttribute('transform', 'rotate(' + rot + ' 50 50)');
+        const cTxt = cruise > 0 ? (cruise.toFixed(0) + ' м/с') : '—';
+        windCompassText.innerHTML = '<div>Крейсер: <b>' + cTxt + '</b> · Вітер: <b>' + wind.toFixed(1) + ' м/с</b></div><div>Туди: <b>' + names[dT] + '</b> · Назад: <b>' + names[dB] + '</b></div><div>' + vecHtml + '</div>';
       }
       envUseLastRateBtn.addEventListener('click', function () { if (lastRateMahKm > 0) { envBaseRate.value = lastRateMahKm.toFixed(2); saveState(); runEnv(false, true); } });
-      function calcSeg(base, pay, wind, dir, drag, cruise) {
-        const wf = Math.pow((DEFAULT_EMPTY_KG+pay)/DEFAULT_EMPTY_KG,1.35), wn = Math.min(wind/12,2.5);
+      function calcSeg(base, emptyKg, pay, wind, dir, drag, cruise, pressFactor) {
+        const wf = Math.pow((emptyKg+pay)/emptyKg,1.35), wn = Math.min(wind/12,2.5);
         let df=0.22, g=cruise;
         if (dir==='head'){df=0.34;g=Math.max(cruise*0.25,cruise-wind);}
         else if (dir==='tail'){df=-0.10;g=cruise+wind*0.85;}
         else if (dir==='loop'){df=0.26;g=Math.max(cruise*0.5,cruise-wind*0.35);}
         else g=Math.max(cruise*0.65,cruise-wind*0.25);
-        return {groundMs:g,rate:base*wf*Math.max(0.75,1+wn*df*drag)*Math.min(2.2,Math.max(0.65,cruise/g))};
+        return {groundMs:g,rate:base*wf*pressFactor*Math.max(0.75,1+wn*df*drag)*Math.min(2.2,Math.max(0.65,cruise/g))};
       }
       function runEnv(rec, auto) {
-        const cruise = Math.max(1, parseNum(envCruiseMs.value) || DEFAULT_CRUISE_MS);
-        const wind = Math.max(0, parseNum(envWindMs.value) || 0);
-        syncCompass(cruise, wind, envWindDirThere.value, envWindDirBack.value);
+        const cruise = parseNum(envCruiseMs.value), wind = Math.max(0, parseNum(envWindMs.value) || 0);
+        const emptyKg = parseNum(envEmptyKg.value);
         const base = parseNum(envBaseRate.value);
+        syncCompass(cruise, wind, envWindDirThere.value, envWindDirBack.value);
         envBaseRate.classList.toggle('dep-req', !(base > 0));
-        if (!(base > 0)) { envResult.classList.add('muted'); envResult.textContent = 'Авторозрахунок і автозапис активні.'; return; }
+        envCruiseMs.classList.toggle('dep-req', !(cruise > 0));
+        envEmptyKg.classList.toggle('dep-req', !(emptyKg > 0));
+        if (!(base > 0) || !(cruise > 0) || !(emptyKg > 0)) {
+          envResult.classList.add('muted');
+          envResult.textContent = 'Впиши витрату (mAh/км), крейсер (м/с) і вагу порожнього борта (кг).';
+          lastEnvSummaryText = '';
+          return;
+        }
+
+        let pressFactor = 1, corrNote = [];
+        if (usePressureCorr.checked && latestPressureHpa) {
+          pressFactor = Math.min(1.12, Math.max(0.92, Math.sqrt(1013.25 / latestPressureHpa)));
+          corrNote.push('тиск ×' + pressFactor.toFixed(3));
+        }
+        let climbExtraThere = 0, climbExtraBack = 0;
+        const hSea = parseNum(relHomeSeaM.value), tSea = parseNum(relTargetSeaM.value);
+        if (useReliefCorr.checked && hSea !== null && tSea !== null) {
+          const dh = tSea - hSea;
+          if (dh > 0) climbExtraThere = dh * 2.2;
+          else if (dh < 0) climbExtraBack = Math.abs(dh) * 1.4;
+          corrNote.push('Δh ' + formatSigned(dh, 'м'));
+        }
+
         const pay=Math.max(0,parseNum(envPayloadKg.value)||0), drag=parseNum(envDrag.value)||1;
         const batt=parseNum(envBattMah.value), res=Math.min(99,Math.max(0,parseNum(envReservePct.value)||0));
         const kmT=Math.max(0,parseNum(envDistThereKm.value)||0), kmB=Math.max(0,parseNum(envDistBackKm.value)||0);
-        const sT=calcSeg(base,pay,wind,envWindDirThere.value,drag,cruise), sB=calcSeg(base,0,wind,envWindDirBack.value,1,cruise);
-        const need=sT.rate*kmT+sB.rate*kmB, totalKm=kmT+kmB, tTot=(kmT?(kmT*1000)/sT.groundMs:0)+(kmB?(kmB*1000)/sB.groundMs:0);
+        const sT=calcSeg(base,emptyKg,pay,wind,envWindDirThere.value,drag,cruise,pressFactor);
+        const sB=calcSeg(base,emptyKg,0,wind,envWindDirBack.value,1,cruise,pressFactor);
+        const needThere = sT.rate*kmT + climbExtraThere, needBack = sB.rate*kmB + climbExtraBack;
+        const need = needThere + needBack, totalKm = kmT + kmB;
+        const tTot=(kmT?(kmT*1000)/sT.groundMs:0)+(kmB?(kmB*1000)/sB.groundMs:0);
+
         let cls='risk-ok', badge='ОК', extra='';
         if (totalKm>0) extra+='<div>Разом ('+totalKm.toFixed(1)+' км): <b>'+need.toFixed(0)+' mAh</b> · '+formatDuration(tTot)+'</div>';
-        if (batt>0 && totalKm>0){const left=batt*(1-res/100)-need;cls=left<0?'risk-high':(left<batt*0.1?'risk-warn':'risk-ok');badge=left<0?'Не вистачить':(left<batt*0.1?'Впритул':'ОК');extra+='<div>Залишок: <b class="'+cls+'">'+(left>=0?'+':'')+left.toFixed(0)+' mAh</b></div>';}
+        if (corrNote.length) extra+='<div style="font-size:11px;color:var(--text-dim);">Поправки: '+corrNote.join(' · ')+'</div>';
+        if (batt>0 && totalKm>0){
+          const left=batt*(1-res/100)-need;
+          cls=left<0?'risk-high':(left<batt*0.1?'risk-warn':'risk-ok');
+          badge=left<0?'Не вистачить':(left<batt*0.1?'Впритул':'ОК');
+          extra+='<div>Залишок: <b class="'+cls+'">'+(left>=0?'+':'')+left.toFixed(0)+' mAh</b></div>';
+        }
+        if (kmB > 0) {
+          extra += '<div class="bingo-box"><b>Точка неповернення (bingo):</b> залиш мінімум <b>' + needBack.toFixed(0) + ' mAh</b> на зворотний шлях (' + kmB.toFixed(1) + ' км).</div>';
+        }
         envResult.classList.remove('muted');
         envResult.innerHTML='<div class="hero-metric"><span class="hero-value">'+sT.rate.toFixed(0)+' / '+sB.rate.toFixed(0)+'</span><span class="status-badge '+cls+'">'+badge+'</span></div>'+extra;
         const s=totalKm>0?totalKm.toFixed(1)+' км → '+need.toFixed(0)+' mAh':'Туди '+sT.rate.toFixed(0)+' / Назад '+sB.rate.toFixed(0);
+        lastEnvSummaryText = 'Килим · ' + s + (kmB > 0 ? ' · bingo ' + needBack.toFixed(0) + ' mAh' : '') + ' · вітер ' + wind.toFixed(1) + ' м/с';
         if (rec) addHistory('Вітер/вага',s,true); else if (auto) scheduleAutoLog('Вітер/вага',s);
       }
       envCalcBtn.addEventListener('click', function () { runEnv(true, false); });
-      envResetBtn.addEventListener('click', function () { envBaseRate.value=envPayloadKg.value=envWindMs.value=envBattMah.value=envReservePct.value=envDistThereKm.value=envDistBackKm.value=''; envCruiseMs.value=String(DEFAULT_CRUISE_MS); envDrag.value='1'; envWindDirThere.value='cross'; envWindDirBack.value='tail'; saveState(); runEnv(false, false); });
+      envResetBtn.addEventListener('click', function () {
+        userLockedWindDir=false; latestWindDegFrom=null;
+        envBaseRate.value=envCruiseMs.value=envEmptyKg.value=envPayloadKg.value=envWindMs.value=envBattMah.value=envReservePct.value=envDistThereKm.value=envDistBackKm.value='';
+        envDrag.value='1'; envWindDirThere.value='cross'; envWindDirBack.value='tail';
+        saveState(); runEnv(false, false);
+      });
 
-      document.querySelectorAll('.sign-toggle').forEach(function (b) {
-        b.addEventListener('click', function () {
-          const el=document.getElementById(b.dataset.signTarget); if(!el)return;
-          const v=el.value.trim();
-          el.value=!v?'+':v==='+'?'-':v==='-'?'+':v.startsWith('-')?'+'+v.slice(1):v.startsWith('+')?'-'+v.slice(1):'-'+v;
-          syncSignButtons(); saveState(); runRelief(false, true);
-        });
-      });
-      document.querySelectorAll('.clear-x').forEach(function (b) {
-        b.addEventListener('click', function () {
-          const el=document.getElementById(b.dataset.clearTarget); if(!el)return; el.value='';
-          if (el===loopBatt) syncPresetButtons(null); syncSignButtons(); saveState(); runAll(false, false);
-        });
-      });
-      FIELD_IDS.forEach(function (id) {
-        const el=document.getElementById(id); if(!el)return;
-        const h=function(){ if(id==='loopBatt')syncPresetButtons(parseNum(loopBatt.value)); if(id==='relStartAltM')syncSignButtons(); saveState(); runAll(false,true); };
-        el.addEventListener('input',h); el.addEventListener('change',h);
-      });
+      document.querySelectorAll('.sign-toggle').forEach(function (b) { b.addEventListener('click', function () { const el=document.getElementById(b.dataset.signTarget); if(!el)return; const v=el.value.trim(); el.value=!v?'+':v==='+'?'-':v==='-'?'+':v.startsWith('-')?'+'+v.slice(1):v.startsWith('+')?'-'+v.slice(1):'-'+v; syncSignButtons(); saveState(); runRelief(false, true); }); });
+      document.querySelectorAll('.clear-x').forEach(function (b) { b.addEventListener('click', function () { const el=document.getElementById(b.dataset.clearTarget); if(!el)return; el.value=''; if (el===loopBatt) syncPresetButtons(null); syncSignButtons(); saveState(); runAll(false, false); }); });
+      FIELD_IDS.forEach(function (id) { const el=document.getElementById(id); if(!el)return; const h=function(){ if(id==='loopBatt')syncPresetButtons(parseNum(loopBatt.value)); if(id==='relStartAltM')syncSignButtons(); saveState(); runAll(false,true); }; el.addEventListener('input',h); el.addEventListener('change',h); });
       function runAll(rec,auto){runLoop(rec,auto);runSteps(rec,auto);runTarget(rec,auto);runRelief(rec,auto);runEnv(rec,auto);}
 
-      function saveNotes(m){try{localStorage.setItem(NOTES_STORAGE_KEY,notesArea.value);notesStatus.textContent=m||'Збережено.';}catch(e){}}
+      function saveNotes(m){try{localStorage.setItem(NOTES_STORAGE_KEY,notesArea.value);notesStatus.textContent=m||'Збережено.';writeBundleMirror();}catch(e){}}
       notesArea.addEventListener('input',function(){saveNotes('Автозбереження виконано.');});
       notesSaveBtn.addEventListener('click',function(){saveNotes('Збережено вручну.');});
-      notesClearBtn.addEventListener('click',function(){notesArea.value='';saveNotes('Нотатки очищено.');});
-      notesCopyBtn.addEventListener('click',function(){if(navigator.clipboard)navigator.clipboard.writeText(notesArea.value).catch(function(){});notesStatus.textContent='Скопійовано.';});
-
-      historyClearBtn.addEventListener('click',function(){saveHistory([]);Object.keys(lastLoggedByTab).forEach(function(k){delete lastLoggedByTab[k];});historyExportBox.classList.remove('show');renderHistory();});
+      notesClearBtn.addEventListener('click',function(){armConfirm('notesClear',notesClearBtn,'Очистити','Підтвердити?',function(){notesArea.value='';saveNotes('Нотатки очищено.');});});
+      notesCopyBtn.addEventListener('click',function(){copyToClipboard(notesArea.value,'Нотатки скопійовано.');notesStatus.textContent='Скопійовано.';});
+      historyClearBtn.addEventListener('click',function(){armConfirm('histClear',historyClearBtn,'Очистити','Підтвердити?',function(){saveHistory([]);Object.keys(lastLoggedByTab).forEach(function(k){delete lastLoggedByTab[k];});historyExportBox.classList.remove('show');renderHistory();});});
       historyRefreshBtn.addEventListener('click',renderHistory);
-      historyExportBtn.addEventListener('click',function(){historyExportBox.value=loadHistory().map(function(i){return '['+i.ts+'] '+i.tab+': '+i.summary;}).join('\n');historyExportBox.classList.toggle('show');});
+      historyExportBtn.addEventListener('click',function(){historyExportBox.value=loadHistory().map(function(i){return '['+i.ts+'] '+i.tab+': '+i.summary+(i.tags?' ('+i.tags+')':'');}).join('\n');historyExportBox.classList.toggle('show');});
 
       try{applyTheme(localStorage.getItem(THEME_STORAGE_KEY)||'slate');}catch(e){applyTheme('slate');}
       try{applyNightMode(localStorage.getItem(NIGHT_STORAGE_KEY)||'off');}catch(e){applyNightMode('off');}
       try{notesArea.value=localStorage.getItem(NOTES_STORAGE_KEY)||'';}catch(e){}
       try{const v=parseNum(localStorage.getItem(LAST_RATE_KEY));if(v>0)lastRateMahKm=v;}catch(e){}
+      initSelectors();
       loadState(); syncLastRatePill(); renderHistory(); syncPresetButtons(parseNum(loopBatt.value)); syncSignButtons(); switchMode(activeMode);
       runAll(false,false);
+
+      updateUkraineClock(); setInterval(updateUkraineClock, 1000);
+      syncUkraineTime(); setInterval(syncUkraineTime, 15 * 60 * 1000);
+      fetchAlertsLive(); fetchWeatherLive();
+      setInterval(fetchAlertsLive, ALERT_POLL_MS); setInterval(fetchWeatherLive, WEATHER_POLL_MS);
+
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) { syncNetworkPill(); updateUkraineClock(); syncUkraineTime(); fetchAlertsLive(); fetchWeatherLive(); }
+      });
     })();
   </script>
 </body>
